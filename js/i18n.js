@@ -15,8 +15,8 @@ const QT_LANGS = {
 
       // Hero
       hero_eyebrow: 'Free · Practical · Islamic',
-      hero_h1:      'Zakat Calculator & Halal Food Checker',
-      hero_sub:     'Practical Islamic reference tools for Muslims worldwide. Calculate Zakat on gold, crypto & savings — and check food E-numbers instantly.',
+      hero_h1:      'Free Zakat Calculator & Halal E-Number Checker',
+      hero_sub:     'Calculate Zakat on gold, crypto and savings, then search 104+ food additives to check whether they are Halal, Haram or Mashbooh.',
       hero_cta1:    'Calculate Zakat →',
       hero_cta2:    'Check E-Numbers →',
       trust_2: '🌍 9 Languages',
@@ -609,11 +609,11 @@ const QT_LANGS = {
 
 /* ── Font map ─────────────────────────────────────────────────── */
 const QT_FONTS = {
-  'Inter':              'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap',
-  'Cairo':              'https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap',
-  'Noto Nastaliq Urdu': 'https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap',
-  'Hind Siliguri':      'https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap',
-  'Vazirmatn':          'https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap',
+  'Inter':              'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=optional',
+  'Cairo':              'https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=optional',
+  'Noto Nastaliq Urdu': 'https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&display=optional',
+  'Hind Siliguri':      'https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=optional',
+  'Vazirmatn':          'https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=optional',
 };
 
 /* ── Core i18n engine ─────────────────────────────────────────── */

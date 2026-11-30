@@ -94,7 +94,7 @@
 
 /* ── Reset ───────────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { font-size: 16px; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { font-size: 16px; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; font-size-adjust: 0.545; }
 body {
   font-family: var(--font-en);
   color: var(--text-primary);
@@ -706,7 +706,7 @@ tr:hover td { background: var(--green-50); transition: background var(--duration
 .footer-brand span { color: var(--gold-400); }
 .footer-desc { font-size: 0.84rem; line-height: 1.7; max-width: 240px; }
 .footer-heading {
-  color: rgba(255,255,255,.5);
+ color: rgba(255,255,255,.9);
   font-size: 0.7rem;
   font-weight: 600;
   margin-bottom: 0.875rem;
@@ -715,7 +715,8 @@ tr:hover td { background: var(--green-50); transition: background var(--duration
 }
 .footer-links { list-style: none; }
 .footer-links li { margin-bottom: 0.5rem; }
-.footer-links a { color: rgba(255,255,255,.65); font-size: 0.875rem; text-decoration: none; transition: color var(--duration-fast); }
+.footer-links a { color: rgba(255,255,255,.85); font-size: 0.875rem; text-decoration: none; transition: color var(--duration-fast); }
+.footer-desc { color: rgba(255,255,255,.85); }
 .footer-links a:hover { color: #fff; }
 .footer-bottom {
   border-top: 1px solid rgba(255,255,255,.08);
@@ -723,7 +724,7 @@ tr:hover td { background: var(--green-50); transition: background var(--duration
   display: flex; justify-content: space-between; align-items: center;
   flex-wrap: wrap; gap: 0.75rem;
   font-size: 0.78rem;
-  color: rgba(255,255,255,.4);
+  color: rgba(255,255,255,.85);
 }
 
 /* ── Animations ──────────────────────────────────────────────── */
