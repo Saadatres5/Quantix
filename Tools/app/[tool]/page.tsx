@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ToolProcessor } from "@/components/tool-processor";
+import { SiteRouteLink } from "@/components/site-route-link";
 import { freeToolCategories, freeTools } from "@/data/free-tools";
 import { freeToolGuides } from "@/data/tool-guides";
 
@@ -19,18 +20,25 @@ export async function generateMetadata({ params }: ToolPageProps): Promise<Metad
 
   return tool
     ? {
-        title: tool.name,
+        title: tool.status === "beta" ? `Free ${tool.name} Online` : tool.name,
         description: tool.status === "beta"
-          ? `${tool.description} Try the browser-side beta and review the result before use.`
+          ? `Use the free ${tool.name.toLowerCase()} online in your browser. ${tool.description} Review the result before use.`
           : `${tool.description} This PDF tool is in the QuantixTools product preview.`,
         alternates: { canonical: `https://quantixtools.com/tools/${tool.slug}/` },
         robots: { index: tool.status === "beta", follow: true },
         openGraph: {
-          title: `${tool.name} | QuantixTools`,
+          title: `${tool.status === "beta" ? `Free ${tool.name} Online` : tool.name} | QuantixTools`,
           description: tool.status === "beta"
             ? `${tool.description} Browser-side beta; review the result before use.`
             : `${tool.description} This tool is planned and not available yet.`,
           type: "website",
+        },
+        twitter: {
+          card: "summary",
+          title: `${tool.status === "beta" ? `Free ${tool.name} Online` : tool.name} | QuantixTools`,
+          description: tool.status === "beta"
+            ? `Use the free ${tool.name.toLowerCase()} online in your browser. ${tool.description}`
+            : `${tool.description} This tool is planned and not available yet.`,
         },
       }
     : { title: "Tool not found" };
@@ -47,37 +55,80 @@ export default async function FreeToolPage({ params }: ToolPageProps) {
   const category = freeToolCategories.find(({ slug }) => slug === tool.category);
   const guide = tool.status === "beta" ? freeToolGuides[tool.slug] : undefined;
   const relatedTools = freeTools
-    .filter((item) => item.category === tool.category && item.slug !== tool.slug)
+    .filter((item) => item.status === "beta" && item.category === tool.category && item.slug !== tool.slug)
     .slice(0, 3);
+  const faqs = guide
+    ? [
+        {
+          question: `How do I use ${tool.name} online?`,
+          answer: guide.steps.join(" "),
+        },
+        {
+          question: `What output does ${tool.name} create?`,
+          answer: guide.result,
+        },
+        {
+          question: `Can I use ${tool.name} for free without installing software?`,
+          answer: `Yes. This browser-side ${tool.name} beta runs in your browser, with no account required.`,
+        },
+        {
+          question: `Does ${tool.name} upload my PDF?`,
+          answer: "The selected PDF is processed in your browser and is not uploaded to QuantixTools. OCR tools may download their English OCR engine and language data from jsDelivr.",
+        },
+        {
+          question: `What are the file and page limits for ${tool.name}?`,
+          answer: guide.limitations,
+        },
+      ]
+    : [];
 
   return (
+    <>
+    {faqs.length > 0 && (
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: faqs.map((faq) => ({
+              "@type": "Question",
+              name: faq.question,
+              acceptedAnswer: { "@type": "Answer", text: faq.answer },
+            })),
+          }).replace(/</g, "\\u003c"),
+        }}
+      />
+    )}
     <main className="tool-detail-page">
       <header className="site-header">
         <div className="header-inner">
-          <Link className="brand" href="/tools" aria-label="QuantixTools PDF tools home">
+          <Link className="brand" href="/" aria-label="QuantixTools PDF tools home">
             <span className="brand-mark" aria-hidden="true"><span /><span /><span /></span>
             <span>Quantix<span className="brand-accent">Tools</span></span>
           </Link>
           <nav className="desktop-nav" aria-label="Main navigation">
-            <Link href="/tools/#tools">Free tools</Link>
-            <Link href="/tools/#departments">For professionals</Link>
-            <Link href="/tools/#how-it-works">How it works</Link>
+            <Link href="/#tools">Free tools</Link>
+            <Link href="/#departments">For professionals</Link>
+            <Link href="/#how-it-works">How it works</Link>
+            <SiteRouteLink href="/islamic-tools/">Islamic tools</SiteRouteLink>
           </nav>
           <details className="mobile-nav">
             <summary aria-label="Open navigation menu">Menu <span aria-hidden="true">⌄</span></summary>
             <nav aria-label="Mobile navigation">
-              <Link href="/tools/#tools">Free tools</Link>
-              <Link href="/tools/#departments">For professionals</Link>
-              <Link href="/tools/#how-it-works">How it works</Link>
-              <Link href="/tools/#faq">FAQs</Link>
+              <Link href="/#tools">Free tools</Link>
+              <Link href="/#departments">For professionals</Link>
+              <Link href="/#how-it-works">How it works</Link>
+              <SiteRouteLink href="/islamic-tools/">Islamic tools</SiteRouteLink>
+              <Link href="/#faq">FAQs</Link>
             </nav>
           </details>
-          <Link className="button button-dark header-cta" href="/tools/#tools">Browse free tools <span aria-hidden="true">↗</span></Link>
+          <Link className="button button-dark header-cta" href="/#tools">Browse free tools <span aria-hidden="true">↗</span></Link>
         </div>
       </header>
 
       <div className="section-shell tool-detail-content">
-        <Link className="back-link" href="/tools/#tools">← All free PDF tools</Link>
+        <Link className="back-link" href="/#tools">← All free PDF tools</Link>
         <section className="tool-detail-hero">
           <span className="tool-detail-icon">{category?.icon ?? "▤"}</span>
           <p className="eyebrow">{category?.name ?? "Free PDF tools"}</p>
@@ -91,7 +142,7 @@ export default async function FreeToolPage({ params }: ToolPageProps) {
         {guide && (
           <section className="tool-guide" aria-labelledby="tool-guide-heading">
             <p className="eyebrow">Practical guide</p>
-            <h2 id="tool-guide-heading">Using {tool.name.toLowerCase()}</h2>
+            <h2 id="tool-guide-heading">Using {tool.name}</h2>
             <div className="tool-guide-steps">
               <h3>How to use it</h3>
               <ol>
@@ -111,32 +162,56 @@ export default async function FreeToolPage({ params }: ToolPageProps) {
           </section>
         )}
 
+        {faqs.length > 0 && (
+          <section className="related-tools tool-faq" aria-labelledby="tool-faq-heading">
+            <p className="eyebrow">Questions about {tool.name}</p>
+            <h2 id="tool-faq-heading">Frequently asked questions</h2>
+            <div className="faq-list">
+              {faqs.map((faq) => (
+                <details className="faq-item" key={faq.question}>
+                  <summary>{faq.question}<span aria-hidden="true">+</span></summary>
+                  <p>{faq.answer}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        )}
+
         {relatedTools.length > 0 && (
           <section className="related-tools">
             <p className="eyebrow">More in {category?.name.toLowerCase()}</p>
             <div className="related-tool-links">
               {relatedTools.map((relatedTool) => (
-                <Link href={`/tools/${relatedTool.slug}`} key={relatedTool.slug}>
+                <Link href={`/tools/${relatedTool.slug}/`} key={relatedTool.slug}>
                   {relatedTool.name} <span aria-hidden="true">↗</span>
                 </Link>
               ))}
+              <Link href="/#tools">Browse all PDF tools <span aria-hidden="true">↗</span></Link>
             </div>
           </section>
         )}
+        <section className="related-tools">
+          <p className="eyebrow">More from QuantixTools</p>
+          <div className="related-tool-links">
+            <SiteRouteLink href="/zakat-calculator/">Zakat calculator <span aria-hidden="true">↗</span></SiteRouteLink>
+            <SiteRouteLink href="/halal-food-checker/">Halal food checker <span aria-hidden="true">↗</span></SiteRouteLink>
+          </div>
+        </section>
       </div>
 
       <footer className="simple-footer">
         <div className="section-shell footer-bottom">
-          <Link className="brand" href="/tools">
+          <Link className="brand" href="/">
             <span className="brand-mark" aria-hidden="true"><span /><span /><span /></span>
             <span>Quantix<span className="brand-accent">Tools</span></span>
           </Link>
           <span>Browser-side PDF tools · More tools are in development</span>
-          <Link href="/tools/#tools">Explore all free tools ↗</Link>
+          <Link href="/#tools">Explore all free tools ↗</Link>
           <Link href="/tools/contact">Contact</Link>
           <Link href="/tools/privacy">Privacy notice</Link>
         </div>
       </footer>
     </main>
+    </>
   );
 }

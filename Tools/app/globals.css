@@ -305,6 +305,12 @@ h2 { margin: 0; font-family: var(--serif); font-size: clamp(34px, 4vw, 48px); fo
 .related-tool-links a { padding: 9px 11px; border: 1px solid #e3e7df; border-radius: 6px; color: #53675a; background: #fffefa; font-size: 10px; font-weight: 600; }
 .related-tool-links a:hover { border-color: #b8cdbb; color: var(--green); }
 .related-tool-links a span { margin-left: 6px; }
+.islamic-tools-section { border-top: 1px solid var(--line); }
+.islamic-tool-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.islamic-tool-links article { padding: 22px; border: 1px solid #e1e7de; border-radius: 8px; background: #fffefa; }
+.islamic-tool-links h3 { margin: 0 0 9px; color: #354a3c; font-size: 15px; }
+.islamic-tool-links p { min-height: 67px; margin: 0 0 16px; color: #596960; font-size: 11px; line-height: 1.8; }
+.islamic-tool-links a { color: var(--green); font-size: 11px; font-weight: 700; }
 .tool-guide { max-width: 760px; margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--line); }
 .tool-guide > .eyebrow { margin-bottom: 9px; }
 .tool-guide > h2 { margin-bottom: 24px; font-size: 30px; }
@@ -348,6 +354,7 @@ h2 { margin: 0; font-family: var(--serif); font-size: clamp(34px, 4vw, 48px); fo
   .hero-art { transform: scale(.88); }
   .department-grid { grid-template-columns: repeat(2,1fr); }
   .tool-catalog-grid { grid-template-columns: repeat(2,1fr); }
+  .islamic-tool-links { grid-template-columns: 1fr; }
   .privacy-inner { grid-template-columns: 75px 1fr; gap: 23px; }
   .privacy-symbol { width: 65px; height: 82px; }
   .privacy-points { grid-column: 2; }
@@ -388,6 +395,7 @@ h2 { margin: 0; font-family: var(--serif); font-size: clamp(34px, 4vw, 48px); fo
   .section-intro { margin-top: 16px; font-size: 12px; }
   .tool-grid { grid-template-columns: repeat(2,1fr); gap: 9px; }
   .tool-catalog-grid { grid-template-columns: 1fr; }
+  .islamic-tool-links p { min-height: unset; }
   .catalog-category + .catalog-category { margin-top: 23px; }
   .catalog-tool-card { min-height: 125px; }
   .tool-detail-content { padding-block: 25px 50px; }

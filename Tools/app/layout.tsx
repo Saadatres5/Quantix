@@ -4,14 +4,13 @@ import "./globals.css";
 
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://quantixtools.com").replace(/\/+$/, "");
 const browserBetaCount = freeTools.filter((tool) => tool.status === "beta").length;
-const plannedToolCount = freeTools.length - browserBetaCount;
 const websiteStructuredData = siteUrl
   ? {
       "@context": "https://schema.org",
       "@type": "WebSite",
       name: "QuantixTools",
-      url: `${siteUrl}/tools/`,
-      description: `${browserBetaCount} browser-side PDF tools, including PDF to Excel with optional OCR. ${plannedToolCount} more PDF utilities and professional workflows are planned.`,
+      url: `${siteUrl}/`,
+      description: `Free browser-based PDF tools to merge, split, convert and organize documents, plus Islamic reference tools.`,
       inLanguage: "en",
     }
   : null;
@@ -21,10 +20,10 @@ export const metadata: Metadata = {
     default: "Free PDF Tools, Conversion & OCR | QuantixTools",
     template: "%s | QuantixTools",
   },
-  description: `Try ${browserBetaCount} browser-side PDF tool betas, including PDF to Excel with optional OCR. Explore ${plannedToolCount} more planned tools; review results for accuracy.`,
+  description: `Use free browser-based PDF tools to merge, split, convert and organize documents. Try ${browserBetaCount} available tools, including OCR, and review results before use.`,
   applicationName: "QuantixTools",
   metadataBase: siteUrl ? new URL(siteUrl) : undefined,
-  alternates: siteUrl ? { canonical: "/tools/" } : undefined,
+  alternates: siteUrl ? { canonical: "/" } : undefined,
   robots: {
     index: true,
     follow: true,
@@ -38,7 +37,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Free PDF Tools, Conversion & OCR | QuantixTools",
-    description: `Try ${browserBetaCount} browser-side PDF tools, including PDF to Excel with optional OCR. ${plannedToolCount} more PDF tools are in development.`,
+    description: `Use free browser-based PDF tools to merge, split, convert and organize documents. ${browserBetaCount} tools are available, including OCR.`,
     siteName: "QuantixTools",
     type: "website",
     locale: "en_US",
@@ -46,7 +45,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary",
     title: "Free PDF Tools, Conversion & OCR | QuantixTools",
-    description: `Try ${browserBetaCount} browser-side PDF tools, including PDF to Excel with optional OCR. ${plannedToolCount} more PDF tools are in development.`,
+    description: `Use free browser-based PDF tools to merge, split, convert and organize documents. ${browserBetaCount} tools are available, including OCR.`,
   },
 };
 

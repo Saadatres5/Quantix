@@ -1,13 +1,14 @@
 # QuantixTools
 
-> Free Islamic reference tools: a Zakat calculator and a searchable Halal food-additive checker. Calculations run in the visitor's browser. Content is informational and is not a fatwa or personal financial advice.
+> Free browser-based PDF tools are the main QuantixTools dashboard. The site also offers Islamic reference tools: a Zakat calculator and a searchable Halal food-additive checker. Islamic content is informational and is not a fatwa or personal financial advice.
 
 ## Main tools
 
+- [Free PDF Tools](https://quantixtools.com/): Merge, split, convert, extract and edit PDF documents in the browser.
 - [Zakat Calculator](https://quantixtools.com/zakat-calculator/): Estimate Zakat on cash, gold, silver, crypto, stocks, and business assets.
 - [Halal E-Number Checker](https://quantixtools.com/halal-food-checker/): Search food additives and review their listed status, source, and notes.
 - [Barcode Scanner](https://quantixtools.com/halal-food-checker/scanner/): Open the product barcode scanner.
-- [Free PDF Tools](https://quantixtools.com/tools/): Merge, split, convert, extract and edit PDF documents in the browser.
+- [Islamic tools overview](https://quantixtools.com/islamic-tools/): Browse Zakat guides and food-additive references.
 
 ## Guides
 

@@ -37,7 +37,7 @@ export function ToolFinder() {
           .map((workflow) => ({
             label: workflow,
             detail: department.shortName,
-            href: `/${department.slug}`,
+            href: `/tools/workflows/${department.slug}/`,
             key: `${department.slug}-${workflow}`,
           })),
       );

@@ -1,11 +1,21 @@
-# QuantixTools — Free Islamic Tools
+# QuantixTools — Free PDF Tools
 
-QuantixTools offers a free Zakat calculator and a Halal food E-number checker. Calculations run in your browser. The information is for education and reference, not a fatwa; consult a qualified scholar for personal rulings.
+QuantixTools provides browser-based PDF tools for merging, splitting, converting and organizing documents. The site also offers a Zakat calculator and Halal food E-number checker as informational references.
 
-## Tools
+## PDF tools
 
+- [Free PDF tools dashboard](https://quantixtools.com/) — Browse available PDF tools and workflows.
+- [Merge PDF](https://quantixtools.com/tools/merge-pdf/)
+- [Split PDF](https://quantixtools.com/tools/split-pdf/)
+- [PDF to Word](https://quantixtools.com/tools/pdf-to-word/)
+- [PDF to Excel](https://quantixtools.com/tools/pdf-to-excel/)
+- [Compress PDF](https://quantixtools.com/tools/compress-pdf/)
+
+## Islamic reference tools
+
+- [Islamic tools home](https://quantixtools.com/islamic-tools/)
 - [Zakat Calculator](https://quantixtools.com/zakat-calculator/) — Estimate Zakat on cash, gold, silver, crypto, stocks, and business assets.
-- [Halal E-Number Checker](https://quantixtools.com/halal-food-checker/) — Search more than 100 food additives and review their listed status and source notes.
+- [Halal E-Number Checker](https://quantixtools.com/halal-food-checker/) — Search food additives and review their listed status and source notes.
 - [Barcode Scanner](https://quantixtools.com/halal-food-checker/scanner/)
 
 ## Guides

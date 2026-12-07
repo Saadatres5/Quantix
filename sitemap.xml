@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://quantixtools.com/</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://quantixtools.com/</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://quantixtools.com/islamic-tools/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://quantixtools.com/ar/</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://quantixtools.com/zakat-calculator/</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://quantixtools.com/ar/zakat-calculator/</loc><lastmod>2026-11-26</lastmod></url>
@@ -27,7 +28,6 @@
   <url><loc>https://quantixtools.com/contact/</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://quantixtools.com/privacy-policy/</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://quantixtools.com/terms/</loc><lastmod>2026-11-26</lastmod></url>
-  <url><loc>https://quantixtools.com/tools/</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://quantixtools.com/tools/merge-pdf/</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://quantixtools.com/tools/split-pdf/</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://quantixtools.com/tools/extract-pdf-pages/</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>

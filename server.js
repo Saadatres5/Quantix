@@ -25,11 +25,12 @@ app.use((req, res, next) => {
   res.setHeader(
     'Content-Security-Policy',
     "default-src 'self'; " +
-      "script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://fundingchoicesmessages.google.com https://www.google.com https://www.gstatic.com; " +
+      "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://pagead2.googlesyndication.com https://fundingchoicesmessages.google.com https://www.google.com https://www.gstatic.com https://cdn.jsdelivr.net; " +
+      "worker-src 'self' blob: https://cdn.jsdelivr.net; " +
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; " +
       "font-src 'self' https://fonts.gstatic.com data:; " +
       "img-src 'self' data: https:; " +
-      "connect-src 'self' https://pagead2.googlesyndication.com https://fundingchoicesmessages.google.com https://www.google.com https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google; " +
+      "connect-src 'self' https://pagead2.googlesyndication.com https://fundingchoicesmessages.google.com https://www.google.com https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://cdn.jsdelivr.net; " +
       "frame-src 'self' https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://www.google.com https://fundingchoicesmessages.google.com; " +
       "object-src 'none'; base-uri 'self';",
   );
@@ -74,7 +75,7 @@ gonePaths.forEach((pathname) => {
 });
 
 const PAGE_ROUTES = {
-  '/': 'index.html',
+  '/islamic-tools/': 'index.html',
   '/ar/': 'pages/ar/index.html',
   '/ar/zakat-calculator/': 'pages/ar/zakat.html',
   '/ar/halal-food-checker/': 'pages/ar/halal.html',
@@ -108,7 +109,7 @@ const PAGE_ROUTES = {
 };
 
 const legacyRedirects = {
-  '/index.html': '/',
+  '/index.html': '/islamic-tools/',
   '/pages/zakat/index.html': '/zakat-calculator/',
   '/pages/zakat/gold.html': '/zakat-calculator/gold/',
   '/pages/zakat/crypto.html': '/zakat-calculator/crypto/',
@@ -167,6 +168,7 @@ Object.entries(PAGE_ROUTES)
 const toolsDir = path.join(__dirname, 'Tools');
 let toolsHandler = null;
 app.use('/tools', (req, res, next) => {
+  if (req.path === '/') return res.redirect(301, '/');
   if (!toolsHandler) {
     return res.status(503)
       .set('Retry-After', '3600')
@@ -191,7 +193,13 @@ app.get('/', (req, res) => {
     return res.type('text/markdown').sendFile(path.join(__dirname, 'index.md'));
   }
 
-  return S(PAGE_ROUTES['/'])(req, res);
+  if (!toolsHandler) {
+    return res.status(503)
+      .set('Retry-After', '3600')
+      .type('text/plain')
+      .send('PDF tools are unavailable because the Tools app is not included in this deployment.');
+  }
+  return toolsHandler(req, res);
 });
 app.get('/robots.txt', S('robots.txt'));
 app.get('/sitemap.xml', S('sitemap.xml'));

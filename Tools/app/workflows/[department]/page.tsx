@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { SiteRouteLink } from "@/components/site-route-link";
 import { departments } from "@/data/departments";
 
 type DepartmentPageProps = {
@@ -44,30 +45,32 @@ export default async function DepartmentPage({ params }: DepartmentPageProps) {
     <main className="department-page">
       <header className="site-header">
         <div className="header-inner">
-          <Link className="brand" href="/tools" aria-label="QuantixTools PDF tools home">
+          <Link className="brand" href="/" aria-label="QuantixTools PDF tools home">
             <span className="brand-mark" aria-hidden="true"><span /><span /><span /></span>
             <span>Quantix<span className="brand-accent">Tools</span></span>
           </Link>
           <nav className="desktop-nav" aria-label="Main navigation">
-            <Link href="/tools/#tools">Free tools</Link>
-            <Link href="/tools/#departments">For professionals</Link>
-            <Link href="/tools/#how-it-works">How it works</Link>
+            <Link href="/#tools">Free tools</Link>
+            <Link href="/#departments">For professionals</Link>
+            <Link href="/#how-it-works">How it works</Link>
+            <SiteRouteLink href="/islamic-tools/">Islamic tools</SiteRouteLink>
           </nav>
           <details className="mobile-nav">
             <summary aria-label="Open navigation menu">Menu <span aria-hidden="true">⌄</span></summary>
             <nav aria-label="Mobile navigation">
-              <Link href="/tools/#tools">Free tools</Link>
-              <Link href="/tools/#departments">For professionals</Link>
-              <Link href="/tools/#how-it-works">How it works</Link>
-              <Link href="/tools/#faq">FAQs</Link>
+              <Link href="/#tools">Free tools</Link>
+              <Link href="/#departments">For professionals</Link>
+              <Link href="/#how-it-works">How it works</Link>
+              <SiteRouteLink href="/islamic-tools/">Islamic tools</SiteRouteLink>
+              <Link href="/#faq">FAQs</Link>
             </nav>
           </details>
-          <Link className="button button-dark header-cta" href="/tools/#departments">Explore workflows <span aria-hidden="true">↗</span></Link>
+          <Link className="button button-dark header-cta" href="/#departments">Explore workflows <span aria-hidden="true">↗</span></Link>
         </div>
       </header>
 
       <div className="section-shell department-detail">
-        <Link className="back-link" href="/tools/#departments">← All workflows</Link>
+        <Link className="back-link" href="/#departments">← All workflows</Link>
         <div className="department-hero">
           <div>
             <p className="eyebrow"><span className="eyebrow-dot" /> {department.audience}</p>
@@ -110,11 +113,12 @@ export default async function DepartmentPage({ params }: DepartmentPageProps) {
 
       <footer className="simple-footer">
         <div className="section-shell footer-bottom">
-          <Link className="brand" href="/tools"><span className="brand-mark" aria-hidden="true"><span /><span /><span /></span><span>Quantix<span className="brand-accent">Tools</span></span></Link>
+          <Link className="brand" href="/"><span className="brand-mark" aria-hidden="true"><span /><span /><span /></span><span>Quantix<span className="brand-accent">Tools</span></span></Link>
           <span>Early product preview · Workflows are in development</span>
-          <Link href="/tools/#departments">Explore all departments ↗</Link>
+          <Link href="/#departments">Explore all departments ↗</Link>
           <Link href="/tools/contact">Contact</Link>
           <Link href="/tools/privacy">Privacy notice</Link>
+          <SiteRouteLink href="/islamic-tools/">Islamic tools</SiteRouteLink>
         </div>
       </footer>
     </main>

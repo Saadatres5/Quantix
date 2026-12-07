@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ToolFinder } from "@/components/tool-finder";
 import { FreeToolsCatalog } from "@/components/free-tools-catalog";
+import { SiteRouteLink } from "@/components/site-route-link";
 import { freeTools } from "@/data/free-tools";
 import { departments } from "@/data/departments";
 
@@ -30,6 +31,10 @@ const faqs = [
     question: "Which professional workflows are planned?",
     answer: "The roadmap includes workflows for accounting, HR, construction, students, legal teams, businesses and privacy-conscious PDF users.",
   },
+  {
+    question: "Where can I find the Zakat calculator and Halal food checker?",
+    answer: "QuantixTools also offers Islamic reference tools, including a Zakat calculator and a searchable Halal E-number checker.",
+  },
 ];
 
 function ArrowIcon() {
@@ -55,7 +60,7 @@ export default function HomePage() {
       />
       <header className="site-header">
         <div className="header-inner">
-          <Link className="brand" href="/tools" aria-label="QuantixTools PDF tools home">
+          <Link className="brand" href="/" aria-label="QuantixTools PDF tools home">
             <span className="brand-mark" aria-hidden="true">
               <span />
               <span />
@@ -67,6 +72,7 @@ export default function HomePage() {
             <a href="#tools">Free tools</a>
             <a href="#departments">For professionals</a>
             <a href="#how-it-works">How it works</a>
+            <a href="#islamic-tools">Islamic tools</a>
           </nav>
           <details className="mobile-nav">
             <summary aria-label="Open navigation menu">Menu <span aria-hidden="true">⌄</span></summary>
@@ -74,6 +80,7 @@ export default function HomePage() {
               <a href="#tools">Free tools</a>
               <a href="#departments">For professionals</a>
               <a href="#how-it-works">How it works</a>
+              <a href="#islamic-tools">Islamic tools</a>
               <a href="#faq">FAQs</a>
             </nav>
           </details>
@@ -90,9 +97,9 @@ export default function HomePage() {
         <section className="hero section-shell">
           <div className="hero-copy">
             <p className="eyebrow"><span className="eyebrow-dot" /> PDF tools, with a little more thought</p>
-            <h1>Every PDF.<br /><span>A smarter</span> workflow.</h1>
+            <h1>Free PDF tools.<br /><span>A smarter</span> workflow.</h1>
             <p className="hero-description">
-              Try browser-based PDF tools, explore everyday tools on the roadmap, and find workflows shaped around real work.
+              Merge, split, convert and organize PDFs in your browser. Explore everyday tools on the roadmap and workflows shaped around real work.
             </p>
             <ToolFinder />
             <div className="hero-footnote">
@@ -144,6 +151,33 @@ export default function HomePage() {
           <FreeToolsCatalog />
         </section>
 
+        <section className="section-shell section-block islamic-tools-section" id="islamic-tools">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">More from QuantixTools</p>
+              <h2>Islamic reference<br /><span>tools, in one place.</span></h2>
+            </div>
+            <p className="section-intro">The PDF dashboard is the main home for QuantixTools. The original Islamic tools remain available, with clear limits and sources for their informational guidance.</p>
+          </div>
+          <div className="islamic-tool-links">
+            <article>
+              <h3>Free Zakat calculator</h3>
+              <p>Estimate Zakat on savings, gold, crypto, stocks and business assets. The calculator is an educational aid, not a personal ruling.</p>
+              <SiteRouteLink href="/zakat-calculator/">Open the Zakat calculator <ArrowIcon /></SiteRouteLink>
+            </article>
+            <article>
+              <h3>Halal food E-number checker</h3>
+              <p>Search food additives and review their listed status, notes and sources. Classification can depend on the ingredient source and scholarly guidance.</p>
+              <SiteRouteLink href="/halal-food-checker/">Open the Halal checker <ArrowIcon /></SiteRouteLink>
+            </article>
+            <article>
+              <h3>Islamic tools home</h3>
+              <p>Browse the Zakat guides, food-additive references and available language options.</p>
+              <SiteRouteLink href="/islamic-tools/">Explore Islamic tools <ArrowIcon /></SiteRouteLink>
+            </article>
+          </div>
+        </section>
+
         <section className="departments-section" id="departments">
           <div className="section-shell section-block">
             <div className="section-heading">
@@ -157,7 +191,7 @@ export default function HomePage() {
               {departments.map((department) => (
                 <Link
                   className="department-card"
-                  href={`/tools/workflows/${department.slug}`}
+                  href={`/tools/workflows/${department.slug}/`}
                   key={department.slug}
                 >
                   <div className="department-card-heading">
@@ -239,7 +273,7 @@ export default function HomePage() {
       <footer className="site-footer">
         <div className="section-shell footer-main">
           <div className="footer-brand">
-            <Link className="brand brand-light" href="/tools">
+            <Link className="brand brand-light" href="/">
               <span className="brand-mark" aria-hidden="true"><span /><span /><span /></span>
               <span>Quantix<span className="brand-accent">Tools</span></span>
             </Link>
@@ -247,9 +281,9 @@ export default function HomePage() {
           </div>
           <div className="footer-links">
             <div><h3>Explore</h3><a href="#tools">Free PDF tools</a><a href="#departments">Professional workflows</a><a href="#how-it-works">How it works</a></div>
-            <div><h3>Departments</h3>{departments.slice(0, 4).map((department) => <Link href={`/tools/workflows/${department.slug}`} key={department.slug}>{department.shortName}</Link>)}</div>
-            <div><h3>&nbsp;</h3>{departments.slice(4).map((department) => <Link href={`/tools/workflows/${department.slug}`} key={department.slug}>{department.shortName}</Link>)}</div>
-            <div><h3>Support</h3><Link href="/tools/contact">Contact</Link><Link href="/tools/privacy">Privacy notice</Link></div>
+            <div><h3>Departments</h3>{departments.slice(0, 4).map((department) => <Link href={`/tools/workflows/${department.slug}/`} key={department.slug}>{department.shortName}</Link>)}</div>
+            <div><h3>&nbsp;</h3>{departments.slice(4).map((department) => <Link href={`/tools/workflows/${department.slug}/`} key={department.slug}>{department.shortName}</Link>)}</div>
+            <div><h3>Support</h3><Link href="/tools/contact">Contact</Link><Link href="/tools/privacy">Privacy notice</Link><SiteRouteLink href="/islamic-tools/">Islamic tools</SiteRouteLink></div>
           </div>
         </div>
         <div className="section-shell footer-bottom">

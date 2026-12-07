@@ -91,7 +91,7 @@ export function FreeToolsCatalog() {
               {matchingTools
                 .filter((tool) => tool.category === category.slug)
                 .map((tool) => (
-                  <Link className="catalog-tool-card" href={`/tools/${tool.slug}`} key={tool.slug}>
+                  <Link className="catalog-tool-card" href={`/tools/${tool.slug}/`} key={tool.slug}>
                     <span className={`catalog-tool-status${tool.status === "beta" ? " is-beta" : ""}`}>
                       {tool.status === "beta" ? "Browser beta" : "Planned"}
                     </span>

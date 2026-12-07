@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SiteRouteLink } from "@/components/site-route-link";
 
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://quantixtools.com").replace(/\/+$/, "");
 
@@ -14,30 +15,32 @@ export default function PrivacyPage() {
     <main className="privacy-page">
       <header className="site-header">
         <div className="header-inner">
-          <Link className="brand" href="/tools" aria-label="QuantixTools PDF tools home">
+          <Link className="brand" href="/" aria-label="QuantixTools PDF tools home">
             <span className="brand-mark" aria-hidden="true"><span /><span /><span /></span>
             <span>Quantix<span className="brand-accent">Tools</span></span>
           </Link>
           <nav className="desktop-nav" aria-label="Main navigation">
-            <Link href="/tools/#tools">Free tools</Link>
-            <Link href="/tools/#departments">For professionals</Link>
-            <Link href="/tools/#how-it-works">How it works</Link>
+            <Link href="/#tools">Free tools</Link>
+            <Link href="/#departments">For professionals</Link>
+            <Link href="/#how-it-works">How it works</Link>
+            <SiteRouteLink href="/islamic-tools/">Islamic tools</SiteRouteLink>
           </nav>
           <details className="mobile-nav">
             <summary aria-label="Open navigation menu">Menu <span aria-hidden="true">⌄</span></summary>
             <nav aria-label="Mobile navigation">
-              <Link href="/tools/#tools">Free tools</Link>
-              <Link href="/tools/#departments">For professionals</Link>
-              <Link href="/tools/#how-it-works">How it works</Link>
+              <Link href="/#tools">Free tools</Link>
+              <Link href="/#departments">For professionals</Link>
+              <Link href="/#how-it-works">How it works</Link>
               <Link href="/tools/contact">Contact</Link>
+              <SiteRouteLink href="/islamic-tools/">Islamic tools</SiteRouteLink>
             </nav>
           </details>
-          <Link className="button button-dark header-cta" href="/tools">QuantixTools tools <span aria-hidden="true">↗</span></Link>
+          <Link className="button button-dark header-cta" href="/">QuantixTools tools <span aria-hidden="true">↗</span></Link>
         </div>
       </header>
 
       <article className="section-shell privacy-content">
-        <Link className="back-link" href="/tools">← QuantixTools PDF tools</Link>
+        <Link className="back-link" href="/">← QuantixTools PDF tools</Link>
         <p className="eyebrow">Privacy in plain English</p>
         <h1>Privacy notice</h1>
         <p className="privacy-updated">This notice describes the current QuantixTools PDF website and its contact form.</p>
@@ -81,13 +84,14 @@ export default function PrivacyPage() {
 
       <footer className="simple-footer">
         <div className="section-shell footer-bottom">
-          <Link className="brand" href="/tools">
+          <Link className="brand" href="/">
             <span className="brand-mark" aria-hidden="true"><span /><span /><span /></span>
             <span>Quantix<span className="brand-accent">Tools</span></span>
           </Link>
           <span>Browser-side PDF tools · More tools are in development</span>
           <Link href="/tools/contact">Contact</Link>
-          <Link href="/tools/#tools">Explore all free tools ↗</Link>
+          <Link href="/#tools">Explore all free tools ↗</Link>
+          <SiteRouteLink href="/islamic-tools/">Islamic tools</SiteRouteLink>
         </div>
       </footer>
     </main>
