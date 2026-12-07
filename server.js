@@ -1,6 +1,7 @@
 'use strict';
 const express = require('express');
 const compression = require('compression');
+const fs = require('fs');
 const path = require('path');
 const app = express();
 
@@ -166,7 +167,12 @@ Object.entries(PAGE_ROUTES)
 const toolsDir = path.join(__dirname, 'Tools');
 let toolsHandler = null;
 app.use('/tools', (req, res, next) => {
-  if (!toolsHandler) return next();
+  if (!toolsHandler) {
+    return res.status(503)
+      .set('Retry-After', '3600')
+      .type('text/plain')
+      .send('PDF tools are unavailable because the Tools app is not included in this deployment.');
+  }
   return toolsHandler(req, res);
 });
 
@@ -241,13 +247,24 @@ app.use((_req, res) => res.status(404).sendFile(path.join(__dirname, '404.html')
 
 const PORT = process.env.PORT || 3000;
 async function start() {
-  const next = require('./Tools/node_modules/next');
-  const toolsApp = next({
-    dev: process.env.NODE_ENV !== 'production',
-    dir: toolsDir,
-  });
-  await toolsApp.prepare();
-  toolsHandler = toolsApp.getRequestHandler();
+  const toolsPackagePath = path.join(toolsDir, 'package.json');
+  if (fs.existsSync(toolsPackagePath)) {
+    const nextPath = path.join(toolsDir, 'node_modules', 'next');
+    if (!fs.existsSync(nextPath)) {
+      throw new Error('Tools app dependencies are missing; install Tools dependencies before starting.');
+    }
+
+    const next = require(nextPath);
+    const toolsApp = next({
+      dev: process.env.NODE_ENV !== 'production',
+      dir: toolsDir,
+    });
+    await toolsApp.prepare();
+    toolsHandler = toolsApp.getRequestHandler();
+  } else {
+    console.warn('Tools app is not included; /tools routes will return HTTP 503.');
+  }
+
   app.listen(PORT, () => console.log(`QuantixTools :${PORT}`));
 }
 
