@@ -13,6 +13,7 @@ const steps = [
 
 const browserBetaCount = freeTools.filter((tool) => tool.status === "beta").length;
 const plannedToolCount = freeTools.length - browserBetaCount;
+const availableTools = freeTools.filter((tool) => tool.status === "beta");
 
 const faqs = [
   {
@@ -49,12 +50,54 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "FAQPage",
-            mainEntity: faqs.map((faq) => ({
-              "@type": "Question",
-              name: faq.question,
-              acceptedAnswer: { "@type": "Answer", text: faq.answer },
-            })),
+            "@graph": [
+              {
+                "@type": "WebPage",
+                "@id": "https://quantixtools.com/#webpage",
+                url: "https://quantixtools.com/",
+                name: "Free PDF Tools, Conversion & OCR | QuantixTools",
+                isPartOf: { "@id": "https://quantixtools.com/#website" },
+                about: { "@id": "https://quantixtools.com/#organization" },
+                mainEntity: { "@id": "https://quantixtools.com/#pdf-tools-service" },
+              },
+              {
+                "@type": "Service",
+                "@id": "https://quantixtools.com/#pdf-tools-service",
+                name: "Free browser-based PDF tools",
+                serviceType: "PDF document processing",
+                description: `${browserBetaCount} PDF tools are currently available in browser-side beta; additional tools are in development.`,
+                provider: { "@id": "https://quantixtools.com/#organization" },
+                areaServed: "Worldwide",
+                availableChannel: {
+                  "@type": "ServiceChannel",
+                  serviceUrl: "https://quantixtools.com/",
+                },
+                hasOfferCatalog: {
+                  "@type": "OfferCatalog",
+                  name: "PDF tools currently available in beta",
+                  itemListElement: availableTools.map((tool, index) => ({
+                    "@type": "ListItem",
+                    position: index + 1,
+                    item: {
+                      "@type": "Service",
+                      name: tool.name,
+                      description: tool.description,
+                      url: `https://quantixtools.com/tools/${tool.slug}/`,
+                      provider: { "@id": "https://quantixtools.com/#organization" },
+                    },
+                  })),
+                },
+              },
+              {
+                "@type": "FAQPage",
+                "@id": "https://quantixtools.com/#faq",
+                mainEntity: faqs.map((faq) => ({
+                  "@type": "Question",
+                  name: faq.question,
+                  acceptedAnswer: { "@type": "Answer", text: faq.answer },
+                })),
+              },
+            ],
           }).replace(/</g, "\\u003c"),
         }}
       />
@@ -283,7 +326,15 @@ export default function HomePage() {
             <div><h3>Explore</h3><a href="#tools">Free PDF tools</a><a href="#departments">Professional workflows</a><a href="#how-it-works">How it works</a></div>
             <div><h3>Departments</h3>{departments.slice(0, 4).map((department) => <Link href={`/tools/workflows/${department.slug}/`} key={department.slug}>{department.shortName}</Link>)}</div>
             <div><h3>&nbsp;</h3>{departments.slice(4).map((department) => <Link href={`/tools/workflows/${department.slug}/`} key={department.slug}>{department.shortName}</Link>)}</div>
-            <div><h3>Support</h3><Link href="/tools/contact">Contact</Link><Link href="/tools/privacy">Privacy notice</Link><SiteRouteLink href="/islamic-tools/">Islamic tools</SiteRouteLink></div>
+            <div>
+              <h3>About & support</h3>
+              <SiteRouteLink href="/about/">About QuantixTools</SiteRouteLink>
+              <Link href="/tools/contact">Contact</Link>
+              <a href="mailto:hello@quantixtools.com">hello@quantixtools.com</a>
+              <Link href="/tools/privacy">Privacy notice</Link>
+              <SiteRouteLink href="/terms/">Terms of use</SiteRouteLink>
+              <SiteRouteLink href="/islamic-tools/">Islamic tools</SiteRouteLink>
+            </div>
           </div>
         </div>
         <div className="section-shell footer-bottom">

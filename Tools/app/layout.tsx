@@ -7,11 +7,39 @@ const browserBetaCount = freeTools.filter((tool) => tool.status === "beta").leng
 const websiteStructuredData = siteUrl
   ? {
       "@context": "https://schema.org",
-      "@type": "WebSite",
-      name: "QuantixTools",
-      url: `${siteUrl}/`,
-      description: `Free browser-based PDF tools to merge, split, convert and organize documents, plus Islamic reference tools.`,
-      inLanguage: "en",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": `${siteUrl}/#organization`,
+          name: "QuantixTools",
+          url: `${siteUrl}/`,
+          description:
+            "QuantixTools provides browser-based PDF tools and Islamic reference tools.",
+          email: "hello@quantixtools.com",
+          logo: {
+            "@type": "ImageObject",
+            url: `${siteUrl}/images/logo.svg`,
+          },
+          contactPoint: {
+            "@type": "ContactPoint",
+            contactType: "customer support",
+            email: "hello@quantixtools.com",
+            url: `${siteUrl}/tools/contact`,
+            areaServed: "Worldwide",
+            availableLanguage: "English",
+          },
+        },
+        {
+          "@type": "WebSite",
+          "@id": `${siteUrl}/#website`,
+          name: "QuantixTools",
+          url: `${siteUrl}/`,
+          description:
+            "Free browser-based PDF tools to merge, split, convert and organize documents, plus Islamic reference tools.",
+          inLanguage: "en",
+          publisher: { "@id": `${siteUrl}/#organization` },
+        },
+      ],
     }
   : null;
 
