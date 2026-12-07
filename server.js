@@ -48,52 +48,6 @@ const gonePaths = [
   '/blog/ai-tools',
   '/blog/compress-pdf-without-losing-quality',
   '/blog/pdf-to-word-free',
-  '/tools',
-  '/tools/ai-blog-generator',
-  '/tools/text-to-speech',
-  '/tools/mp3-cutter',
-  '/tools/resize-image',
-  '/tools/qr-code-generator',
-  '/tools/qr-scanner',
-  '/tools/password-generator',
-  '/tools/image-cropper',
-  '/tools/remove-background',
-  '/tools/compress-image',
-  '/tools/merge-pdf',
-  '/tools/ai-chat',
-  '/tools/ai-summarizer',
-  '/tools/compress-pdf',
-  '/tools/trim-video',
-  '/tools/rotate-pdf',
-  '/tools/scientific-calculator',
-  '/tools/merge-videos',
-  '/tools/voice-recorder',
-  '/tools/currency-converter',
-  '/tools/ai-paraphraser',
-  '/tools/jpg-to-pdf',
-  '/tools/pdf-to-word',
-  '/tools/ai-meeting-notes',
-  '/tools/blur-background',
-  '/tools/fancy-font',
-  '/tools/habit-tracker',
-  '/tools/serp-preview',
-  '/tools/developer',
-  '/tools/youtube-title-generator',
-  '/tools/productivity',
-  '/tools/essay-writer',
-  '/tools/ai-translator',
-  '/tools/compress-video',
-  '/tools/pdf-to-excel',
-  '/tools/regex-tester',
-  '/tools/ai-tweet-generator',
-  '/tools/pdf-to-text',
-  '/tools/extract-audio',
-  '/tools/webcam-recorder',
-  '/tools/audio-converter',
-  '/tools/business',
-  '/tools/student',
-  '/tools/seo',
-  '/tools/image',
   '/bangkok',
   '/world-clock-widget',
   '/world-clock',
@@ -208,6 +162,14 @@ const S = (file) => (_req, res) => {
 Object.entries(PAGE_ROUTES)
   .filter(([route]) => route !== '/')
   .forEach(([route, file]) => app.get(route, S(file)));
+
+const toolsDir = path.join(__dirname, 'Tools');
+let toolsHandler = null;
+app.use('/tools', (req, res, next) => {
+  if (!toolsHandler) return next();
+  return toolsHandler(req, res);
+});
+
 app.get('/', (req, res) => {
   res.vary('Accept');
   res.set(
@@ -278,4 +240,18 @@ app.use('/images', express.static(path.join(__dirname, 'images'), {
 app.use((_req, res) => res.status(404).sendFile(path.join(__dirname, '404.html')));
 
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => console.log(`QuantixTools :${PORT}`));
+async function start() {
+  const next = require('./Tools/node_modules/next');
+  const toolsApp = next({
+    dev: process.env.NODE_ENV !== 'production',
+    dir: toolsDir,
+  });
+  await toolsApp.prepare();
+  toolsHandler = toolsApp.getRequestHandler();
+  app.listen(PORT, () => console.log(`QuantixTools :${PORT}`));
+}
+
+start().catch((error) => {
+  console.error('Failed to start QuantixTools:', error);
+  process.exit(1);
+});

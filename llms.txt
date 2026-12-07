@@ -7,6 +7,7 @@
 - [Zakat Calculator](https://quantixtools.com/zakat-calculator/): Estimate Zakat on cash, gold, silver, crypto, stocks, and business assets.
 - [Halal E-Number Checker](https://quantixtools.com/halal-food-checker/): Search food additives and review their listed status, source, and notes.
 - [Barcode Scanner](https://quantixtools.com/halal-food-checker/scanner/): Open the product barcode scanner.
+- [Free PDF Tools](https://quantixtools.com/tools/): Merge, split, convert, extract and edit PDF documents in the browser.
 
 ## Guides
 
