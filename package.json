@@ -5,7 +5,7 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "build": "node --check server.js && node --check js/enumbers.js && node --check js/main.js && node --check js/i18n.js && node --check js/zakat.js && node --check js/scanner.js && node --check js/agent-tools.js"
+    "build": "node --check server.js && node --check js/enumbers.js && node --check js/main.js && node --check js/i18n.js && node --check js/zakat.js && node --check js/scanner.js && node --check js/agent-tools.js && npm --prefix Tools ci && npm --prefix Tools run build"
   },
   "dependencies": {
     "compression": "^1.8.2",
