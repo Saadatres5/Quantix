@@ -29,6 +29,15 @@ export async function generateMetadata({ params }: DepartmentPageProps): Promise
       title: `${department.name} | QuantixTools`,
       description: `${department.description} Explore planned PDF workflows for ${department.shortName.toLowerCase()}.`,
       type: "website",
+      url: `https://quantixtools.com/tools/workflows/${department.slug}/`,
+      siteName: "QuantixTools",
+      images: ["https://quantixtools.com/images/logo.jpg"],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${department.name} | QuantixTools`,
+      description: `${department.description} Explore planned PDF workflows for ${department.shortName.toLowerCase()}.`,
+      images: ["https://quantixtools.com/images/logo.jpg"],
     },
   };
 }
@@ -116,8 +125,8 @@ export default async function DepartmentPage({ params }: DepartmentPageProps) {
           <Link className="brand" href="/"><span className="brand-mark" aria-hidden="true"><span /><span /><span /></span><span>Quantix<span className="brand-accent">Tools</span></span></Link>
           <span>Early product preview · Workflows are in development</span>
           <Link href="/#departments">Explore all departments ↗</Link>
-          <Link href="/tools/contact">Contact</Link>
-          <Link href="/tools/privacy">Privacy notice</Link>
+          <Link href="/tools/contact/">Contact</Link>
+          <Link href="/tools/privacy/">Privacy notice</Link>
           <SiteRouteLink href="/islamic-tools/">Islamic tools</SiteRouteLink>
         </div>
       </footer>

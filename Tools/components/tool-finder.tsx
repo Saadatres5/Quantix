@@ -23,7 +23,7 @@ export function ToolFinder() {
         .map((tool) => ({
           label: tool.name,
           detail: tool.status === "beta" ? "Browser beta" : "Free PDF tool",
-          href: `/tools/${tool.slug}`,
+          href: `/tools/${tool.slug}/`,
           key: tool.slug,
         }));
       const departmentMatches = departments.flatMap((department) =>

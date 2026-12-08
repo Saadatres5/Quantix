@@ -24,7 +24,7 @@ const websiteStructuredData = siteUrl
             "@type": "ContactPoint",
             contactType: "customer support",
             email: "hello@quantixtools.com",
-            url: `${siteUrl}/tools/contact`,
+            url: `${siteUrl}/tools/contact/`,
             areaServed: "Worldwide",
             availableLanguage: "English",
           },
@@ -69,11 +69,14 @@ export const metadata: Metadata = {
     siteName: "QuantixTools",
     type: "website",
     locale: "en_US",
+    url: "/",
+    images: ["/images/logo.jpg"],
   },
   twitter: {
     card: "summary",
     title: "Free PDF Tools, Conversion & OCR | QuantixTools",
     description: `Use free browser-based PDF tools to merge, split, convert and organize documents. ${browserBetaCount} tools are available, including OCR.`,
+    images: ["/images/logo.jpg"],
   },
 };
 

@@ -26,12 +26,12 @@ export function GET() {
     "",
     "## Homepage and available beta tools",
     "",
-    `- [PDF Tools Homepage](${pageLink("/tools/")})`,
-    `- [Contact](${pageLink("/tools/contact")})`,
-    `- [Privacy notice](${pageLink("/tools/privacy")})`,
+    `- [PDF Tools Homepage](${pageLink("/")})`,
+    `- [Contact](${pageLink("/tools/contact/")})`,
+    `- [Privacy notice](${pageLink("/tools/privacy/")})`,
     ...freeTools
       .filter((tool) => tool.status === "beta")
-      .map((tool) => `- [${tool.name}](${pageLink(`/tools/${tool.slug}`)})`),
+      .map((tool) => `- [${tool.name}](${pageLink(`/tools/${tool.slug}/`)})`),
     "",
     "## Planned free PDF tool categories",
     "",

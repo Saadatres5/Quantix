@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: ToolPageProps): Promise<Metad
     ? {
         title: tool.status === "beta" ? `Free ${tool.name} Online` : tool.name,
         description: tool.status === "beta"
-          ? `Use the free ${tool.name.toLowerCase()} online in your browser. ${tool.description} Review the result before use.`
+          ? `Use the free ${tool.name.toLowerCase()} online in your browser. ${tool.description}`
           : `${tool.description} This PDF tool is in the QuantixTools product preview.`,
         alternates: { canonical: `https://quantixtools.com/tools/${tool.slug}/` },
         robots: { index: tool.status === "beta", follow: true },
@@ -32,6 +32,8 @@ export async function generateMetadata({ params }: ToolPageProps): Promise<Metad
             ? `${tool.description} Browser-side beta; review the result before use.`
             : `${tool.description} This tool is planned and not available yet.`,
           type: "website",
+          url: `https://quantixtools.com/tools/${tool.slug}/`,
+          images: ["https://quantixtools.com/images/logo.jpg"],
         },
         twitter: {
           card: "summary",
@@ -39,6 +41,7 @@ export async function generateMetadata({ params }: ToolPageProps): Promise<Metad
           description: tool.status === "beta"
             ? `Use the free ${tool.name.toLowerCase()} online in your browser. ${tool.description}`
             : `${tool.description} This tool is planned and not available yet.`,
+          images: ["https://quantixtools.com/images/logo.jpg"],
         },
       }
     : { title: "Tool not found" };
@@ -207,8 +210,8 @@ export default async function FreeToolPage({ params }: ToolPageProps) {
           </Link>
           <span>Browser-side PDF tools · More tools are in development</span>
           <Link href="/#tools">Explore all free tools ↗</Link>
-          <Link href="/tools/contact">Contact</Link>
-          <Link href="/tools/privacy">Privacy notice</Link>
+          <Link href="/tools/contact/">Contact</Link>
+          <Link href="/tools/privacy/">Privacy notice</Link>
         </div>
       </footer>
     </main>

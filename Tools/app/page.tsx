@@ -329,9 +329,9 @@ export default function HomePage() {
             <div>
               <h3>About & support</h3>
               <SiteRouteLink href="/about/">About QuantixTools</SiteRouteLink>
-              <Link href="/tools/contact">Contact</Link>
+              <Link href="/tools/contact/">Contact</Link>
               <a href="mailto:hello@quantixtools.com">hello@quantixtools.com</a>
-              <Link href="/tools/privacy">Privacy notice</Link>
+              <Link href="/tools/privacy/">Privacy notice</Link>
               <SiteRouteLink href="/terms/">Terms of use</SiteRouteLink>
               <SiteRouteLink href="/islamic-tools/">Islamic tools</SiteRouteLink>
             </div>

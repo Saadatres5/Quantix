@@ -175,6 +175,12 @@ app.use('/tools', (req, res, next) => {
       .type('text/plain')
       .send('PDF tools are unavailable because the Tools app is not included in this deployment.');
   }
+  if (!req.path.startsWith('/_next/') && !path.extname(req.path) && !req.path.endsWith('/')) {
+    const queryIndex = req.originalUrl.indexOf('?');
+    const pathname = queryIndex === -1 ? req.originalUrl : req.originalUrl.slice(0, queryIndex);
+    const query = queryIndex === -1 ? '' : req.originalUrl.slice(queryIndex);
+    return res.redirect(308, `${pathname}/${query}`);
+  }
   return toolsHandler(req, res);
 });
 
@@ -234,7 +240,7 @@ legacyENumbers.forEach((code) => {
   if (PAGE_ROUTES[route]) return;
 
   app.get([`/halal-food-checker/${slug}`, route], (_req, res) => {
-    res.redirect(301, `/halal-food-checker/?q=${code.toUpperCase()}`);
+    res.redirect(301, `/halal-food-checker/?q=${slug}`);
   });
 });
 

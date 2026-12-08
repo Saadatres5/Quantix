@@ -76,7 +76,7 @@ export function ContactForm() {
       {error && <p className="conversion-error" role="alert">{error}</p>}
       <p className="contact-privacy-note">
         Your message is processed by Formspree so it can be delivered. Don’t include passwords, payment details,
-        or sensitive document contents. See our <Link href="/tools/privacy">privacy notice</Link>.
+        or sensitive document contents. See our <Link href="/tools/privacy/">privacy notice</Link>.
       </p>
     </form>
   );

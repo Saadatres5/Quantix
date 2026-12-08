@@ -5,9 +5,23 @@ import { SiteRouteLink } from "@/components/site-route-link";
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://quantixtools.com").replace(/\/+$/, "");
 
 export const metadata: Metadata = {
-  title: "Privacy notice",
+  title: "Privacy and Data Handling",
   description: "How QuantixTools PDF tools handle PDF files, contact form messages, and third-party services.",
-  alternates: { canonical: `${siteUrl}/tools/privacy` },
+  alternates: { canonical: `${siteUrl}/tools/privacy/` },
+  openGraph: {
+    title: "Privacy and Data Handling | QuantixTools",
+    description: "Learn how QuantixTools PDF tools process documents and contact messages.",
+    url: `${siteUrl}/tools/privacy/`,
+    siteName: "QuantixTools",
+    type: "website",
+    images: [`${siteUrl}/images/logo.jpg`],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Privacy and Data Handling | QuantixTools",
+    description: "Learn how QuantixTools PDF tools process documents and contact messages.",
+    images: [`${siteUrl}/images/logo.jpg`],
+  },
 };
 
 export default function PrivacyPage() {
@@ -31,7 +45,7 @@ export default function PrivacyPage() {
               <Link href="/#tools">Free tools</Link>
               <Link href="/#departments">For professionals</Link>
               <Link href="/#how-it-works">How it works</Link>
-              <Link href="/tools/contact">Contact</Link>
+              <Link href="/tools/contact/">Contact</Link>
               <SiteRouteLink href="/islamic-tools/">Islamic tools</SiteRouteLink>
             </nav>
           </details>
@@ -78,7 +92,7 @@ export default function PrivacyPage() {
         </section>
 
         <p className="privacy-contact-link">
-          Questions about this notice? <Link href="/tools/contact">Use the contact form</Link>.
+          Questions about this notice? <Link href="/tools/contact/">Use the contact form</Link>.
         </p>
       </article>
 
@@ -89,7 +103,7 @@ export default function PrivacyPage() {
             <span>Quantix<span className="brand-accent">Tools</span></span>
           </Link>
           <span>Browser-side PDF tools · More tools are in development</span>
-          <Link href="/tools/contact">Contact</Link>
+          <Link href="/tools/contact/">Contact</Link>
           <Link href="/#tools">Explore all free tools ↗</Link>
           <SiteRouteLink href="/islamic-tools/">Islamic tools</SiteRouteLink>
         </div>
