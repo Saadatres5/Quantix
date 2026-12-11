@@ -15,7 +15,7 @@ const websiteStructuredData = siteUrl
           name: "QuantixTools",
           url: `${siteUrl}/`,
           description:
-            "QuantixTools provides browser-based PDF tools and Islamic reference tools.",
+            "QuantixTools provides browser-based PDF tools, a curated AI tools directory and Islamic reference tools.",
           email: "hello@quantixtools.com",
           logo: {
             "@type": "ImageObject",
@@ -36,7 +36,7 @@ const websiteStructuredData = siteUrl
           name: "QuantixTools",
           url: `${siteUrl}/`,
           description:
-            "Free browser-based PDF tools to merge, split, convert and organize documents, plus Islamic reference tools.",
+            "Free browser-based PDF tools to merge, split, convert and organize documents, an AI tools directory and Islamic reference tools.",
           inLanguage: "en",
           publisher: { "@id": `${siteUrl}/#organization` },
         },
