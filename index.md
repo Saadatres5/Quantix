@@ -1,10 +1,11 @@
 # QuantixTools — Free PDF Tools
 
-QuantixTools provides browser-based PDF tools for merging, splitting, converting and organizing documents. The site also offers a Zakat calculator and Halal food E-number checker as informational references.
+QuantixTools provides browser-based PDF tools for merging, splitting, converting and organizing documents. The site also offers a curated AI tools directory plus a Zakat calculator and Halal food E-number checker as informational references.
 
 ## PDF tools
 
 - [Free PDF tools dashboard](https://quantixtools.com/) — Browse available PDF tools and workflows.
+- [Free AI tools directory](https://quantixtools.com/ai-tools/) — Browse AI tools and visit official software download pages.
 - [Merge PDF](https://quantixtools.com/tools/merge-pdf/)
 - [Split PDF](https://quantixtools.com/tools/split-pdf/)
 - [PDF to Word](https://quantixtools.com/tools/pdf-to-word/)

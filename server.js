@@ -167,13 +167,15 @@ Object.entries(PAGE_ROUTES)
 
 const toolsDir = path.join(__dirname, 'Tools');
 let toolsHandler = null;
+const unavailableToolsResponse = (res) => res.status(503)
+  .set('Retry-After', '3600')
+  .type('text/plain')
+  .send('PDF tools are unavailable because the Tools app is not included in this deployment.');
+
 app.use('/tools', (req, res, next) => {
   if (req.path === '/') return res.redirect(301, '/');
   if (!toolsHandler) {
-    return res.status(503)
-      .set('Retry-After', '3600')
-      .type('text/plain')
-      .send('PDF tools are unavailable because the Tools app is not included in this deployment.');
+    return unavailableToolsResponse(res);
   }
   if (!req.path.startsWith('/_next/') && !path.extname(req.path) && !req.path.endsWith('/')) {
     const queryIndex = req.originalUrl.indexOf('?');
@@ -181,6 +183,17 @@ app.use('/tools', (req, res, next) => {
     const query = queryIndex === -1 ? '' : req.originalUrl.slice(queryIndex);
     return res.redirect(308, `${pathname}/${query}`);
   }
+  return toolsHandler(req, res);
+});
+
+app.get('/ai-tools', (req, res, next) => {
+  if (req.path === '/ai-tools') return res.redirect(308, '/ai-tools/');
+  next();
+});
+app.use('/ai-tools/', (req, res) => {
+  if (!toolsHandler) return unavailableToolsResponse(res);
+
+  req.url = `/ai-tools${req.url}`;
   return toolsHandler(req, res);
 });
 
@@ -200,10 +213,7 @@ app.get('/', (req, res) => {
   }
 
   if (!toolsHandler) {
-    return res.status(503)
-      .set('Retry-After', '3600')
-      .type('text/plain')
-      .send('PDF tools are unavailable because the Tools app is not included in this deployment.');
+    return unavailableToolsResponse(res);
   }
   return toolsHandler(req, res);
 });
