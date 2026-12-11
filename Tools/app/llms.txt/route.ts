@@ -1,4 +1,5 @@
 import { freeToolCategories, freeTools } from "@/data/free-tools";
+import { aiTools } from "@/data/ai-tools";
 
 export const dynamic = "force-static";
 
@@ -9,7 +10,7 @@ export function GET() {
   const content = [
     "# QuantixTools PDF Tools",
     "",
-    "> QuantixTools provides free browser-side PDF tools and practical document workflows.",
+    "> QuantixTools provides free browser-side PDF tools, practical document workflows and a curated AI tools directory.",
     "",
     "## Product status",
     "",
@@ -27,6 +28,7 @@ export function GET() {
     "## Homepage and available beta tools",
     "",
     `- [PDF Tools Homepage](${pageLink("/")})`,
+    `- [Free AI Tools Directory](${pageLink("/ai-tools/")})`,
     `- [Contact](${pageLink("/tools/contact/")})`,
     `- [Privacy notice](${pageLink("/tools/privacy/")})`,
     ...freeTools
@@ -38,6 +40,12 @@ export function GET() {
     ...freeToolCategories.map((category) => `- ${category.name}`),
     "",
     `There are ${freeTools.filter((tool) => tool.status === "beta").length} browser-side beta tools and ${freeTools.filter((tool) => tool.status !== "beta").length} planned free-tool concepts. Beta tool pages are available; planned tool pages and department concepts are noindex.`,
+    "",
+    "## AI tools directory",
+    "",
+    `The directory contains ${aiTools.length} curated tools. Listings identify free-tier availability and supported platforms and link to official product or download pages. Free access, credits and limits can change.`,
+    "",
+    ...aiTools.map((tool) => `- [${tool.name}](${tool.officialUrl}) - ${tool.freeTier}`),
     siteUrl ? "" : "Set NEXT_PUBLIC_SITE_URL to the verified production domain before publishing absolute URLs.",
   ].join("\n");
 

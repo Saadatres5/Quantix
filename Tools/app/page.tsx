@@ -113,6 +113,7 @@ export default function HomePage() {
           </Link>
           <nav className="desktop-nav" aria-label="Main navigation">
             <a href="#tools">Free tools</a>
+            <Link href="/ai-tools/">AI tools</Link>
             <a href="#departments">For professionals</a>
             <a href="#how-it-works">How it works</a>
             <a href="#islamic-tools">Islamic tools</a>
@@ -121,6 +122,7 @@ export default function HomePage() {
             <summary aria-label="Open navigation menu">Menu <span aria-hidden="true">⌄</span></summary>
             <nav aria-label="Mobile navigation">
               <a href="#tools">Free tools</a>
+              <Link href="/ai-tools/">AI tools</Link>
               <a href="#departments">For professionals</a>
               <a href="#how-it-works">How it works</a>
               <a href="#islamic-tools">Islamic tools</a>
@@ -192,6 +194,19 @@ export default function HomePage() {
             <p className="section-intro">{freeTools.length} free PDF tools across six categories. {browserBetaCount} browser-side tools are available now; {plannedToolCount} are still in development.</p>
           </div>
           <FreeToolsCatalog />
+        </section>
+
+        <section className="section-shell section-block ai-directory-promo">
+          <div>
+            <p className="eyebrow">More useful software</p>
+            <h2>Find free AI tools.<br /><span>Go straight to the source.</span></h2>
+            <p>Browse curated AI assistants and software for chat, coding, images, video, writing, audio and research.</p>
+            <Link className="button button-dark" href="/ai-tools/">Browse AI tools <ArrowIcon /></Link>
+          </div>
+          <div className="ai-directory-promo-grid" aria-hidden="true">
+            <span>Chat</span><span>Code</span><span>Image</span><span>Video</span>
+            <span>Write</span><span>Audio</span><span>Research</span><span>Local AI</span>
+          </div>
         </section>
 
         <section className="section-shell section-block islamic-tools-section" id="islamic-tools">
@@ -323,7 +338,7 @@ export default function HomePage() {
             <p>Every PDF. A smarter workflow.<br />A product in the making.</p>
           </div>
           <div className="footer-links">
-            <div><h3>Explore</h3><a href="#tools">Free PDF tools</a><a href="#departments">Professional workflows</a><a href="#how-it-works">How it works</a></div>
+            <div><h3>Explore</h3><a href="#tools">Free PDF tools</a><Link href="/ai-tools/">AI tools directory</Link><a href="#departments">Professional workflows</a><a href="#how-it-works">How it works</a></div>
             <div><h3>Departments</h3>{departments.slice(0, 4).map((department) => <Link href={`/tools/workflows/${department.slug}/`} key={department.slug}>{department.shortName}</Link>)}</div>
             <div><h3>&nbsp;</h3>{departments.slice(4).map((department) => <Link href={`/tools/workflows/${department.slug}/`} key={department.slug}>{department.shortName}</Link>)}</div>
             <div>
