@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     default: "Free PDF Tools, Conversion & OCR | QuantixTools",
     template: "%s | QuantixTools",
   },
-  description: `Use free browser-based PDF tools to merge, split, convert and organize documents. Try ${browserBetaCount} available tools, including OCR, and review results before use.`,
+  description: `Use free browser-based PDF tools to merge, split, convert PDF to Excel (XLSX) and organize documents. Try ${browserBetaCount} available tools, including OCR, and review results before use.`,
   applicationName: "QuantixTools",
   metadataBase: siteUrl ? new URL(siteUrl) : undefined,
   alternates: siteUrl ? { canonical: "/" } : undefined,
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Free PDF Tools, Conversion & OCR | QuantixTools",
-    description: `Use free browser-based PDF tools to merge, split, convert and organize documents. ${browserBetaCount} tools are available, including OCR.`,
+    description: `Use free browser-based PDF tools to merge, split, convert PDF to Excel (XLSX) and organize documents. ${browserBetaCount} tools are available, including OCR.`,
     siteName: "QuantixTools",
     type: "website",
     locale: "en_US",
@@ -76,7 +76,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary",
     title: "Free PDF Tools, Conversion & OCR | QuantixTools",
-    description: `Use free browser-based PDF tools to merge, split, convert and organize documents. ${browserBetaCount} tools are available, including OCR.`,
+    description: `Use free browser-based PDF tools to merge, split, convert PDF to Excel (XLSX) and organize documents. ${browserBetaCount} tools are available, including OCR.`,
     images: ["/images/logo.jpg"],
   },
 };

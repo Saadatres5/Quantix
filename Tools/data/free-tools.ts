@@ -34,7 +34,7 @@ export const freeTools: FreeTool[] = [
   { slug: "add-blank-page", name: "Add a page to PDF", category: "organize", description: "Insert a blank page into a PDF document.", keywords: ["insert page"], status: "beta" },
 
   { slug: "pdf-to-word", name: "PDF to Word", category: "convert-from-pdf", description: "Convert PDF content into an editable Word document.", keywords: ["doc", "docx", "document"], status: "beta" },
-  { slug: "pdf-to-excel", name: "PDF to Excel", category: "convert-from-pdf", description: "Turn tables in a PDF into an editable Excel spreadsheet.", keywords: ["xlsx", "spreadsheet", "tables", "OCR", "scanned PDF", "table extraction"], status: "beta" },
+  { slug: "pdf-to-excel", name: "PDF to Excel", category: "convert-from-pdf", description: "Turn tables in a PDF into an editable Excel spreadsheet.", keywords: ["pdf to esx", "convert pdf to esx", "pdf to xlsx", "convert pdf to excel", "xlsx", "spreadsheet", "tables", "OCR", "scanned PDF", "table extraction"], status: "beta" },
   { slug: "pdf-to-csv", name: "PDF to CSV", category: "convert-from-pdf", description: "Extract selectable PDF text rows into a CSV file.", keywords: ["comma separated", "spreadsheet", "data"], status: "beta" },
   { slug: "pdf-to-powerpoint", name: "PDF to PowerPoint", category: "convert-from-pdf", description: "Create a PowerPoint deck with one static page image per slide.", keywords: ["ppt", "pptx", "slides"], status: "beta" },
   { slug: "pdf-to-jpg", name: "PDF to JPG", category: "convert-from-pdf", description: "Save PDF pages as JPG images.", keywords: ["jpeg", "image"], status: "beta" },

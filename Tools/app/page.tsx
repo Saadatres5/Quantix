@@ -17,6 +17,14 @@ const availableTools = freeTools.filter((tool) => tool.status === "beta");
 
 const faqs = [
   {
+    question: "How do I convert PDF to ESX or Excel?",
+    answer: "If you meant PDF to Excel, use the free PDF to Excel tool to create an XLSX spreadsheet. ESX is not a standard PDF conversion output; QuantixTools exports editable spreadsheet data as XLSX.",
+  },
+  {
+    question: "Can I convert PDF to XLSX for free?",
+    answer: "Yes. Open the PDF to Excel browser beta, choose a PDF with selectable text or enable English OCR for a scanned PDF, then download the generated XLSX workbook.",
+  },
+  {
     question: "Are QuantixTools PDF tools available?",
     answer: `${browserBetaCount} browser-side PDF tools are available for testing. The other ${plannedToolCount} PDF tools and professional workflows are still in development.`,
   },
@@ -144,7 +152,7 @@ export default function HomePage() {
             <p className="eyebrow"><span className="eyebrow-dot" /> PDF tools, with a little more thought</p>
             <h1>Free PDF tools.<br /><span>A smarter</span> workflow.</h1>
             <p className="hero-description">
-              Merge, split, convert and organize PDFs in your browser. Explore everyday tools on the roadmap and workflows shaped around real work.
+              Merge, split, convert PDF to Excel or XLSX, and organize PDFs in your browser. Explore everyday tools on the roadmap and workflows shaped around real work.
             </p>
             <ToolFinder />
             <div className="hero-footnote">
