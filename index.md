@@ -38,4 +38,4 @@ QuantixTools provides free browser-based PDF tools for merging, splitting, conve
 - [Terms](https://quantixtools.com/terms/)
 - [XML Sitemap](https://quantixtools.com/sitemap.xml)
 
-QuantixTools is based in Ajman, United Arab Emirates. No public telephone number or verified social profile is published.
+QuantixTools serves a global audience. No public telephone number or verified social profile is published.

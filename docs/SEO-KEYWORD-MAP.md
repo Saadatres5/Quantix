@@ -3,7 +3,7 @@
 Goal: Google page 1 through search-intent quality, not keyword stuffing.
 Head terms (`merge pdf`, `free pdf tools`, `zakat calculator`) are highly
 competitive; the realistic route is privacy-differentiated long-tail PDF
-queries, UAE/AED Zakat queries, and source-dependent Halal questions where
+queries, global Zakat queries in major currencies, and source-dependent Halal questions where
 QuantixTools already has working tools. No ranking is guaranteed; measure in
 Google Search Console and expand what gets impressions.
 
@@ -24,15 +24,15 @@ Google Search Console and expand what gets impressions.
 - Build priority for SEO: compress pdf, word to pdf, sign/protect,
   searchable OCR. Do not index planned-tool pages before they work.
 
-### Zakat (UAE/AED wedge)
-- Seed: zakat calculator; short-tail: zakat calculator UAE, nisab calculator,
+### Zakat (global audience; UAE is one country guide, not the target market)
+- Seed: zakat calculator; short-tail: zakat calculator online free, nisab calculator,
   zakat on gold, zakat on crypto.
-- Long-tail: zakat calculator AED/dirhams; nisab in UAE 2026; gold nisab 85g
+- Long-tail: zakat calculator in USD/GBP/EUR/AED; how to calculate zakat step by step; gold nisab 85g
   silver 595g; zakat on 22k/21k/18k gold jewellery; how many grams of 22k gold
   is nisab (92.73g); zakat on bitcoin/ethereum/stablecoins/staking; zakat on
   stocks/dividends; zakat on business inventory/receivables/rental income;
   how to calculate zakat step by step; hawl lunar year.
-- New page: `/zakat-calculator/uae/`. Do not target “nisab today” unless
+- Country guide: `/zakat-calculator/uae/` (one locale among many; Search Console shows US/UK as top countries). Do not target “nisab today” unless
   prices are dated/sourced or user-entered; stored prices are estimates.
 
 ### Halal E-numbers / scanner
