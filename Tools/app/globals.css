@@ -508,3 +508,36 @@ h2 { margin: 0; font-family: var(--serif); font-size: clamp(34px, 4vw, 48px); fo
   html { scroll-behavior: auto; }
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+
+/* Accessibility pass (Lighthouse mobile 2026-12-16: contrast + touch targets) */
+:root { --muted: #4d5f55; }
+.hero h1 span, h2 span, .department-hero h1 span, .ai-tools-hero h1 span { color: #52665a; }
+.hero-footnote, .catalog-count, .small-disclaimer, .art-note, .search-note,
+.catalog-tool-card p, .tool-card p, .department-card p, .ai-tool-card > p,
+.ai-tools-hero-card p, .catalog-empty { color: #43564a; font-size: 12px; line-height: 1.65; }
+.trust-inner { color: #43564a; font-size: 12px; }
+.paper-pill { color: #2f5b3e; font-size: 11px; }
+.flow-chip b { font-size: 12px; }
+.flow-chip small { color: #43564a; font-size: 11px; }
+.category-filter { min-height: 36px; padding: 9px 13px; color: #43564a; font-size: 12px; }
+.category-filter span, .catalog-category-heading > span:last-child { color: #43564a; font-size: 11px; }
+.catalog-tool-status { color: #43564a; font-size: 11px; padding: 5px 8px; }
+.catalog-tool-card h4 { font-size: 14px; }
+.catalog-tool-link, .department-link { color: #2f5b3e; font-size: 12px; }
+.department-number, .step-number { color: #43564a; font-size: 12px; }
+.coming-soon { color: #43564a; font-size: 11px; }
+.preview-label { color: #43564a; font-size: 12px; }
+.finder input, .catalog-search input { font-size: 16px; }
+.finder input::placeholder, .catalog-search input::placeholder { color: #52665a; }
+.desktop-nav a, .footer-links a, .footer-bottom a:not(.brand),
+.mobile-nav a, .simple-footer .footer-bottom a:not(.brand) {
+  display: inline-flex; align-items: center; min-height: 32px; padding-block: 5px;
+}
+.footer-links { gap: 56px; }
+.footer-links > div { gap: 4px; }
+.footer-links a { color: #c4d2c7; font-size: 12px; }
+.footer-links h3 { font-size: 12px; }
+.footer-brand p { color: #b9c9bd; font-size: 12px; }
+.footer-bottom { color: #b9c9bd; font-size: 12px; }
+.simple-footer .footer-bottom { color: #43564a; }
+:focus-visible { outline: 3px solid #2f6d55; outline-offset: 2px; }

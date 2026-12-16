@@ -348,7 +348,7 @@ export default function HomePage() {
           <div className="footer-links">
             <div><h3>Explore</h3><a href="#tools">Free PDF tools</a><Link href="/ai-tools/">AI tools directory</Link><a href="#departments">Professional workflows</a><a href="#how-it-works">How it works</a></div>
             <div><h3>Departments</h3>{departments.slice(0, 4).map((department) => <Link href={`/tools/workflows/${department.slug}/`} key={department.slug}>{department.shortName}</Link>)}</div>
-            <div><h3>&nbsp;</h3>{departments.slice(4).map((department) => <Link href={`/tools/workflows/${department.slug}/`} key={department.slug}>{department.shortName}</Link>)}</div>
+            <div><h3>More departments</h3>{departments.slice(4).map((department) => <Link href={`/tools/workflows/${department.slug}/`} key={department.slug}>{department.shortName}</Link>)}</div>
             <div>
               <h3>About & support</h3>
               <SiteRouteLink href="/about/">About QuantixTools</SiteRouteLink>
@@ -356,7 +356,7 @@ export default function HomePage() {
               <a href="mailto:hello@quantixtools.com">hello@quantixtools.com</a>
               <Link href="/tools/privacy/">Privacy notice</Link>
               <SiteRouteLink href="/terms/">Terms of use</SiteRouteLink>
-              <SiteRouteLink href="/islamic-tools/">Islamic tools</SiteRouteLink>
+              <SiteRouteLink href="/islamic-tools/">Islamic tools home</SiteRouteLink>
             </div>
           </div>
         </div>
