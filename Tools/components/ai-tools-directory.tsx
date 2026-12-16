@@ -91,7 +91,7 @@ export function AiToolsDirectory() {
                 .map((tool) => (
                   <article className="ai-tool-card" key={tool.slug}>
                     <div className="ai-tool-card-top">
-                      <span className="ai-tool-free">{tool.freeTier}</span>
+                      <span className="ai-tool-free">{tool.freeTier} · Reviewed {tool.lastReviewed}</span>
                       <span aria-hidden="true">↗</span>
                     </div>
                     <h3>{tool.name}</h3>

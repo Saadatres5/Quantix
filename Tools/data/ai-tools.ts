@@ -13,6 +13,7 @@ export type AiTool = {
   platforms: string[];
   freeTier: string;
   keywords: string[];
+  lastReviewed: string;
 };
 
 export const aiToolCategories: AiToolCategory[] = [
@@ -37,6 +38,7 @@ export const aiTools: AiTool[] = [
     platforms: ["Web", "Windows", "macOS", "iOS", "Android"],
     freeTier: "Free plan available",
     keywords: ["openai", "chatbot", "assistant", "files", "images"],
+    lastReviewed: "2026-12",
   },
   {
     slug: "claude",
@@ -47,6 +49,7 @@ export const aiTools: AiTool[] = [
     platforms: ["Web", "Windows", "macOS", "iOS", "Android"],
     freeTier: "Free plan available",
     keywords: ["anthropic", "chatbot", "documents", "coding"],
+    lastReviewed: "2026-12",
   },
   {
     slug: "google-gemini",
@@ -57,6 +60,7 @@ export const aiTools: AiTool[] = [
     platforms: ["Web", "Android", "iOS"],
     freeTier: "Free plan available",
     keywords: ["google", "chatbot", "assistant", "workspace"],
+    lastReviewed: "2026-12",
   },
   {
     slug: "microsoft-copilot",
@@ -67,6 +71,7 @@ export const aiTools: AiTool[] = [
     platforms: ["Web", "Windows", "macOS", "iOS", "Android"],
     freeTier: "Free plan available",
     keywords: ["microsoft", "chatbot", "office", "bing"],
+    lastReviewed: "2026-12",
   },
   {
     slug: "perplexity",
@@ -77,6 +82,7 @@ export const aiTools: AiTool[] = [
     platforms: ["Web", "Windows", "macOS", "iOS", "Android"],
     freeTier: "Free plan available",
     keywords: ["search", "citations", "research", "answer engine"],
+    lastReviewed: "2026-12",
   },
   {
     slug: "deepseek",
@@ -87,6 +93,7 @@ export const aiTools: AiTool[] = [
     platforms: ["Web", "iOS", "Android"],
     freeTier: "Free access",
     keywords: ["chatbot", "reasoning", "coding"],
+    lastReviewed: "2026-12",
   },
   {
     slug: "github-copilot",
@@ -97,6 +104,7 @@ export const aiTools: AiTool[] = [
     platforms: ["VS Code", "JetBrains", "Visual Studio", "CLI", "Web"],
     freeTier: "Free tier for individuals",
     keywords: ["github", "developer", "code", "autocomplete"],
+    lastReviewed: "2026-12",
   },
   {
     slug: "cursor",
@@ -107,6 +115,7 @@ export const aiTools: AiTool[] = [
     platforms: ["Windows", "macOS", "Linux"],
     freeTier: "Free tier available",
     keywords: ["editor", "developer", "code", "agent"],
+    lastReviewed: "2026-12",
   },
   {
     slug: "windsurf",
@@ -117,6 +126,7 @@ export const aiTools: AiTool[] = [
     platforms: ["Windows", "macOS", "Linux"],
     freeTier: "Free tier available",
     keywords: ["editor", "developer", "code", "agent"],
+    lastReviewed: "2026-12",
   },
   {
     slug: "replit",
@@ -127,6 +137,7 @@ export const aiTools: AiTool[] = [
     platforms: ["Web", "iOS", "Android"],
     freeTier: "Free tier available",
     keywords: ["developer", "browser IDE", "deploy", "apps"],
+    lastReviewed: "2026-12",
   },
   {
     slug: "canva-ai",
@@ -137,6 +148,7 @@ export const aiTools: AiTool[] = [
     platforms: ["Web", "Windows", "macOS", "iOS", "Android"],
     freeTier: "Free plan available",
     keywords: ["design", "presentation", "writing", "images"],
+    lastReviewed: "2026-12",
   },
   {
     slug: "notion-ai",
@@ -147,6 +159,7 @@ export const aiTools: AiTool[] = [
     platforms: ["Web", "Windows", "macOS", "iOS", "Android"],
     freeTier: "Limited free access",
     keywords: ["notes", "workspace", "writing", "summaries"],
+    lastReviewed: "2026-12",
   },
   {
     slug: "grammarly",
@@ -157,6 +170,7 @@ export const aiTools: AiTool[] = [
     platforms: ["Web", "Windows", "macOS", "iOS", "Android", "Browser"],
     freeTier: "Free plan available",
     keywords: ["writing", "grammar", "editing", "proofreading"],
+    lastReviewed: "2026-12",
   },
   {
     slug: "quillbot",
@@ -167,6 +181,7 @@ export const aiTools: AiTool[] = [
     platforms: ["Web", "Windows", "macOS", "Browser"],
     freeTier: "Free plan available",
     keywords: ["paraphrase", "grammar", "writing", "summarizer"],
+    lastReviewed: "2026-12",
   },
   {
     slug: "midjourney",
@@ -177,6 +192,7 @@ export const aiTools: AiTool[] = [
     platforms: ["Web", "Discord"],
     freeTier: "No permanent free tier",
     keywords: ["images", "art", "visuals", "prompt"],
+    lastReviewed: "2026-12",
   },
   {
     slug: "adobe-firefly",
@@ -187,6 +203,7 @@ export const aiTools: AiTool[] = [
     platforms: ["Web"],
     freeTier: "Free credits available",
     keywords: ["adobe", "images", "design", "generative fill"],
+    lastReviewed: "2026-12",
   },
   {
     slug: "ideogram",
@@ -197,6 +214,7 @@ export const aiTools: AiTool[] = [
     platforms: ["Web", "iOS"],
     freeTier: "Free tier available",
     keywords: ["images", "text", "poster", "logo"],
+    lastReviewed: "2026-12",
   },
   {
     slug: "leonardo-ai",
@@ -207,6 +225,7 @@ export const aiTools: AiTool[] = [
     platforms: ["Web"],
     freeTier: "Free daily credits",
     keywords: ["images", "art", "game assets", "textures"],
+    lastReviewed: "2026-12",
   },
   {
     slug: "runway",
@@ -217,6 +236,7 @@ export const aiTools: AiTool[] = [
     platforms: ["Web"],
     freeTier: "Free credits available",
     keywords: ["video", "editing", "effects", "generation"],
+    lastReviewed: "2026-12",
   },
   {
     slug: "kling-ai",
@@ -227,6 +247,7 @@ export const aiTools: AiTool[] = [
     platforms: ["Web", "iOS", "Android"],
     freeTier: "Free credits available",
     keywords: ["video", "text to video", "image to video"],
+    lastReviewed: "2026-12",
   },
   {
     slug: "capcut",
@@ -237,6 +258,7 @@ export const aiTools: AiTool[] = [
     platforms: ["Web", "Windows", "macOS", "iOS", "Android"],
     freeTier: "Free plan available",
     keywords: ["video editor", "captions", "social media"],
+    lastReviewed: "2026-12",
   },
   {
     slug: "elevenlabs",
@@ -247,6 +269,7 @@ export const aiTools: AiTool[] = [
     platforms: ["Web", "iOS", "Android"],
     freeTier: "Free tier available",
     keywords: ["voice", "text to speech", "dubbing", "audio"],
+    lastReviewed: "2026-12",
   },
   {
     slug: "suno",
@@ -257,6 +280,7 @@ export const aiTools: AiTool[] = [
     platforms: ["Web", "iOS", "Android"],
     freeTier: "Free daily credits",
     keywords: ["music", "song", "audio", "text to music"],
+    lastReviewed: "2026-12",
   },
   {
     slug: "descript",
@@ -267,6 +291,7 @@ export const aiTools: AiTool[] = [
     platforms: ["Web", "Windows", "macOS"],
     freeTier: "Free plan available",
     keywords: ["transcription", "podcast", "voice", "video"],
+    lastReviewed: "2026-12",
   },
   {
     slug: "notebooklm",
@@ -277,6 +302,7 @@ export const aiTools: AiTool[] = [
     platforms: ["Web", "Android", "iOS"],
     freeTier: "Free access",
     keywords: ["notes", "documents", "research", "sources"],
+    lastReviewed: "2026-12",
   },
   {
     slug: "elicit",
@@ -287,6 +313,7 @@ export const aiTools: AiTool[] = [
     platforms: ["Web"],
     freeTier: "Free plan available",
     keywords: ["papers", "academic", "literature", "research"],
+    lastReviewed: "2026-12",
   },
   {
     slug: "consensus",
@@ -297,6 +324,7 @@ export const aiTools: AiTool[] = [
     platforms: ["Web"],
     freeTier: "Free plan available",
     keywords: ["science", "papers", "citations", "research"],
+    lastReviewed: "2026-12",
   },
   {
     slug: "zapier-ai",
@@ -307,6 +335,7 @@ export const aiTools: AiTool[] = [
     platforms: ["Web"],
     freeTier: "Free plan available",
     keywords: ["automation", "workflow", "agents", "integration"],
+    lastReviewed: "2026-12",
   },
   {
     slug: "make",
@@ -317,6 +346,7 @@ export const aiTools: AiTool[] = [
     platforms: ["Web"],
     freeTier: "Free plan available",
     keywords: ["automation", "workflow", "integration", "no-code"],
+    lastReviewed: "2026-12",
   },
   {
     slug: "n8n",
@@ -327,6 +357,7 @@ export const aiTools: AiTool[] = [
     platforms: ["Web", "Self-hosted", "Docker"],
     freeTier: "Community edition available",
     keywords: ["automation", "workflow", "self-hosted", "open source"],
+    lastReviewed: "2026-12",
   },
   {
     slug: "ollama",
@@ -337,6 +368,7 @@ export const aiTools: AiTool[] = [
     platforms: ["Windows", "macOS", "Linux"],
     freeTier: "Free and open source",
     keywords: ["local", "open source", "llm", "offline"],
+    lastReviewed: "2026-12",
   },
   {
     slug: "lm-studio",
@@ -347,6 +379,7 @@ export const aiTools: AiTool[] = [
     platforms: ["Windows", "macOS", "Linux"],
     freeTier: "Free for personal use",
     keywords: ["local", "llm", "desktop", "offline"],
+    lastReviewed: "2026-12",
   },
   {
     slug: "stable-diffusion-webui",
@@ -357,6 +390,7 @@ export const aiTools: AiTool[] = [
     platforms: ["Windows", "macOS", "Linux"],
     freeTier: "Free and open source",
     keywords: ["local", "image generation", "stable diffusion", "open source"],
+    lastReviewed: "2026-12",
   },
   {
     slug: "comfyui",
@@ -367,5 +401,6 @@ export const aiTools: AiTool[] = [
     platforms: ["Windows", "macOS", "Linux"],
     freeTier: "Free and open source",
     keywords: ["local", "image generation", "workflow", "nodes"],
+    lastReviewed: "2026-12",
   },
 ];

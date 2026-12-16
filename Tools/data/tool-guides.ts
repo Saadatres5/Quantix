@@ -7,12 +7,12 @@ export type FreeToolGuide = {
 export const freeToolGuides: Record<string, FreeToolGuide> = {
   "merge-pdf": {
     steps: ["Choose at least two PDFs; the selected order becomes the page order.", "Select Merge PDF and review the combined document."],
-    result: "One PDF containing the pages from each selected file in order.",
+    result: "One PDF containing the pages from each selected file in order. Combine invoices, scanned pages or reports into a single PDF for email, without uploading files to a server.",
     limitations: "Choose up to 12 files, 25 MB each, and 100 MB combined. The merged file is limited to 500 pages; complex forms, bookmarks, and signatures may not be retained.",
   },
   "split-pdf": {
     steps: ["Enter page groups separated by semicolons, such as 1-3; 4; 5-7.", "Select Split PDF and extract the ZIP containing one PDF for each group."],
-    result: "A ZIP archive with a separate PDF for each page group you entered.",
+    result: "A ZIP archive with a separate PDF for each page group you entered. Split by page range to send only one chapter, signed section or monthly statement.",
     limitations: "Page numbers start at 1 and must be within the source document. The tool supports PDFs up to 25 MB and 500 pages.",
   },
   "extract-pdf-pages": {

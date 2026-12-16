@@ -5,7 +5,7 @@ import { SiteRouteLink } from "@/components/site-route-link";
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://quantixtools.com").replace(/\/+$/, "");
 
 export const metadata: Metadata = {
-  title: "Privacy and Data Handling",
+  title: "Privacy — PDF Tools Data Handling",
   description: "How QuantixTools PDF tools handle PDF files, contact form messages, and third-party services.",
   alternates: { canonical: `${siteUrl}/tools/privacy/` },
   openGraph: {

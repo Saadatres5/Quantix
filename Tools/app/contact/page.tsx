@@ -6,7 +6,7 @@ import { SiteRouteLink } from "@/components/site-route-link";
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://quantixtools.com").replace(/\/+$/, "");
 
 export const metadata: Metadata = {
-  title: "Contact QuantixTools Support",
+  title: "Contact QuantixTools — PDF Tools Support",
   description: "Send a message to the QuantixTools team using the PDF tools contact form.",
   alternates: { canonical: `${siteUrl}/tools/contact/` },
   openGraph: {
