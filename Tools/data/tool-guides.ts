@@ -38,12 +38,12 @@ export const freeToolGuides: Record<string, FreeToolGuide> = {
   "duplicate-pdf-pages": {
     steps: ["Enter the page numbers or ranges to copy.", "Select Duplicate PDF pages and review the end of the document for the added copies."],
     result: "A PDF with copies of the chosen pages appended to the end.",
-    limitations: "The document is limited to 500 pages after duplication. Duplicates are appended rather than inserted beside their originals.",
+    limitations: "The document is limited to 500 pages after duplication. Duplicates are appended rather than inserted beside their originals. This tool copies pages you select; it does not find or detect duplicate pages automatically.",
   },
   "crop-pdf": {
-    steps: ["Enter a crop margin in points; 72 points equal one inch.", "Choose specific pages or leave the page field blank to apply the margin to every page.", "Select Crop PDF pages and inspect the visible page edges."],
-    result: "A PDF with a smaller visible page area on the selected pages.",
-    limitations: "Cropping changes the page view; it is not secure redaction and may not remove underlying content. The margin must leave a positive page width and height.",
+    steps: ["Choose a PDF and enter a crop margin in points; 72 points equal one inch.", "To crop multiple PDF pages at once, leave the page field blank to apply the same margin to every page, or enter page numbers/ranges to crop only those pages.", "Select Crop PDF pages and inspect the visible page edges before sharing."],
+    result: "A cropped PDF with a smaller visible page area on the selected pages, created online in your browser with no upload or sign-up.",
+    limitations: "Cropping changes the page view (CropBox); it is not secure redaction and may not remove underlying content, so do not use it to hide sensitive information. The margin must leave a positive page width and height. Free limits apply; see the tool above.",
   },
   "add-blank-page": {
     steps: ["Enter the page number after which to insert the blank page; enter 0 to put it first.", "Select Add a blank page and confirm the page count."],
@@ -57,7 +57,7 @@ export const freeToolGuides: Record<string, FreeToolGuide> = {
   },
   "pdf-to-excel": {
     steps: ["Choose a PDF with selectable text; enable English OCR if pages are scanned.", "Select Convert to Excel and inspect the Extracted rows and Read me sheets."],
-    result: "An XLSX workbook with page and row references, extracted text, and notes about OCR use.",
+    result: "An XLSX Excel workbook with page and row references, extracted text, and notes about OCR use. If you searched for PDF to ESX, this tool creates the Excel .xlsx file most people mean by that term.",
     limitations: "Rows and columns are inferred from text positions, not verified table recognition. OCR is English-only and may misread content; compare every important value with the source.",
   },
   "scanned-pdf-to-excel": {
@@ -66,13 +66,13 @@ export const freeToolGuides: Record<string, FreeToolGuide> = {
     limitations: "OCR supports English and can misread faint, rotated, or complex scans. Table alignment is heuristic; the workbook is not a verified accounting record.",
   },
   "pdf-to-csv": {
-    steps: ["Choose a PDF that contains selectable text.", "Select PDF to CSV and open the downloaded CSV in a spreadsheet or text editor."],
-    result: "A CSV file with page and row references plus text cells grouped by position.",
+    steps: ["Choose a PDF that contains selectable text.", "Select PDF to CSV to convert PDF to CSV for free, then open the downloaded CSV in Excel, Google Sheets or a text editor."],
+    result: "A CSV file with page and row references plus text cells grouped by position, ready for spreadsheet review.",
     limitations: "This does not reconstruct every table layout. Scanned pages require OCR, and the CSV may not preserve columns or reading order.",
   },
   "extract-pdf-tables": {
-    steps: ["Choose a PDF with selectable table text.", "Select Extract PDF tables and review the CSV against the source page by page."],
-    result: "A CSV of table-like rows inferred from the positions of selectable text.",
+    steps: ["Choose a PDF with selectable table text to extract tables from PDF online.", "Select Extract PDF tables — this PDF table extractor groups text into table-like rows by position.", "Review the CSV against the source page by page before using the data."],
+    result: "A CSV of extracted PDF table rows inferred from the positions of selectable text, for Excel or Google Sheets.",
     limitations: "This is a heuristic grouping tool, not semantic table recognition. Complex merged cells, multi-line cells, and scanned tables may be misaligned or absent.",
   },
   "pdf-to-powerpoint": {
