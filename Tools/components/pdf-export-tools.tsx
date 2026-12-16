@@ -56,7 +56,8 @@ function escapeHtml(text: string) {
 }
 
 function quoteCsvCell(value: string) {
-  return `"${value.replace(/"/g, '""')}"`;
+  const safe = /^\s*[=+\-@\t\r]/.test(value) ? `'${value}` : value;
+  return `"${safe.replace(/"/g, '""')}"`;
 }
 
 function getCanvasBlob(canvas: HTMLCanvasElement, type: string, quality?: number) {

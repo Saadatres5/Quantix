@@ -80,7 +80,13 @@
   };
 
   /* ── Handle detected barcode ── */
-  async function onBarcodeDetected(barcode) {
+  async function onBarcodeDetected(rawBarcode) {
+    const barcode = String(rawBarcode || '').trim();
+    if (!/^\d{8,14}$/.test(barcode)) {
+      showSection('scan-error');
+      showError('That does not look like a product barcode (8-14 digits). Check the number and try again, or search E-numbers manually.');
+      return;
+    }
     if (html5QrCode && isScanning) {
       try { await html5QrCode.stop(); } catch (e) {}
       isScanning = false;
@@ -103,7 +109,7 @@
 
   /* ── Fetch product from Open Food Facts (free, no API key) ── */
   async function fetchProductByBarcode(barcode) {
-    const url = `https://world.openfoodfacts.org/api/v2/product/${barcode}.json?fields=product_name,brands,ingredients_text,ingredients,additives_tags,image_front_url,countries`;
+    const url = `https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(barcode)}.json?fields=product_name,brands,ingredients_text,ingredients,additives_tags,image_front_url,countries`;
     const res = await fetch(url);
     if (!res.ok) throw new Error('Network error');
     const data = await res.json();
@@ -111,39 +117,65 @@
     return data.product;
   }
 
-  /* ── Extract E-numbers from product additives_tags ── */
+  /* ── Extract E-numbers from additives_tags and ingredient text ── */
   function extractENumbers(product) {
     const found = [];
-    const tags = product.additives_tags || [];
-    tags.forEach(tag => {
-      // tags look like "en:e471", "en:e120"
-      const match = tag.match(/e(\d{3}[a-z]?)/i);
-      if (match) {
-        const code = 'E' + match[1].toUpperCase();
-        if (!found.includes(code)) found.push(code);
-      }
+    const add = (raw) => {
+      const code = 'E' + String(raw).toUpperCase();
+      if (!found.includes(code)) found.push(code);
+    };
+    (product.additives_tags || []).forEach(tag => {
+      // tags look like "en:e471", "en:e150d", "en:e1412"
+      const match = String(tag).match(/e(\d{3,4}[a-z]?)(?![0-9a-z])/i);
+      if (match) add(match[1]);
     });
+    const text = product.ingredients_text || '';
+    for (const match of text.matchAll(/\bE\s?(\d{3,4}[a-z]?)(?![0-9a-z])/gi)) add(match[1]);
     return found;
+  }
+
+  /* Named ingredients that additive tags alone would miss. This is a
+     flagging aid, not a certification determination. */
+  const NAMED_FLAGS = [
+    { label: 'Pork / lard / bacon / ham', level: 'haram', re: /\b(pork|lard|bacon|ham|porcine)\b/i },
+    { label: 'Alcohol / wine / beer / spirits', level: 'haram', re: /\b(alcohol|ethanol|wine|beer|rum|vodka|whisky|whiskey|brandy|liqueur)\b/i },
+    { label: 'Gelatine/gelatin (source-dependent)', level: 'mashbooh', re: /\b(gelatine|gelatin)\b/i },
+    { label: 'Carmine / cochineal (source/scholarly views differ)', level: 'mashbooh', re: /\b(carmine|cochineal)\b/i },
+  ];
+  function namedIngredientFlags(product) {
+    const text = product.ingredients_text || '';
+    if (!text) return [];
+    return NAMED_FLAGS.filter(f => f.re.test(text));
   }
 
   /* ── Render the scan result ── */
   function renderProductResult(product, barcode) {
     const eNumbers = extractENumbers(product);
     const dbResults = eNumbers.map(code => window.getENumber ? window.getENumber(code) : null).filter(Boolean);
+    const unknownCodes = eNumbers.filter(code =>
+      !(window.getENumber && window.getENumber(code)));
+    const namedFlags = namedIngredientFlags(product);
+    const hasIngredients = Boolean((product.ingredients_text || '').trim());
 
-    // Determine overall verdict
-    let overall = 'unknown';
-    if (dbResults.length > 0) {
-      if (dbResults.some(e => e.status === 'X')) overall = 'haram';
-      else if (dbResults.some(e => e.status === 'M')) overall = 'mashbooh';
-      else overall = 'halal';
+    // Never present a positive assurance from incomplete data: unknown
+    // additives, missing ingredient text, or no detected additives at all
+    // are "insufficient data", not halal.
+    let overall = 'insufficient';
+    if (dbResults.some(e => e.status === 'X') || namedFlags.some(f => f.level === 'haram')) {
+      overall = 'haram';
+    } else if (dbResults.some(e => e.status === 'M') || namedFlags.some(f => f.level === 'mashbooh')) {
+      overall = 'mashbooh';
+    } else if (dbResults.length > 0 && unknownCodes.length === 0 && hasIngredients) {
+      overall = 'no-flagged';
     }
 
     const verdictConfig = {
-      halal: { label: '✓ Likely Halal', cls: 'verdict-halal', note: 'No haram or doubtful additives detected in our database. Always verify with certification for full assurance.' },
-      haram: { label: '✗ Contains Haram Additive(s)', cls: 'verdict-haram', note: 'This product contains at least one additive classified as haram.' },
-      mashbooh: { label: '⚠ Contains Doubtful Additive(s)', cls: 'verdict-mashbooh', note: 'This product contains additives whose source cannot be confirmed without certification.' },
-      unknown: { label: '? No E-Numbers Detected', cls: 'verdict-mashbooh', note: 'We could not detect tracked E-numbers for this product. Check the ingredients list manually below.' }
+      'no-flagged': { label: 'No flagged additives detected', cls: 'verdict-halal', note: 'No haram or doubtful additives were detected in the data returned for this product. This is not a Halal determination — always verify halal certification on the packaging.' },
+      haram: { label: '✗ Flagged ingredient(s) detected', cls: 'verdict-haram', note: 'This product lists at least one ingredient/additive flagged in our database. Check certification and the full ingredient list.' },
+      mashbooh: { label: '⚠ Doubtful / source-dependent ingredient(s)', cls: 'verdict-mashbooh', note: 'This product contains ingredient(s) whose source cannot be confirmed without certification.' },
+      insufficient: { label: '? Insufficient data — not a Halal determination', cls: 'verdict-mashbooh', note: unknownCodes.length
+        ? `Detected additive(s) ${unknownCodes.join(', ')} are not classified in our database, so no positive conclusion can be drawn. Check the ingredients and certification manually.`
+        : 'We do not have complete ingredient/additive data for this product, so no positive conclusion can be drawn. Check the ingredients and certification manually.' }
     };
     const v = verdictConfig[overall];
 
@@ -152,7 +184,7 @@
     document.getElementById('result-barcode').textContent = barcode;
 
     const img = document.getElementById('result-product-image');
-    if (product.image_front_url) {
+    if (product.image_front_url && /^https:\/\//i.test(product.image_front_url)) {
       img.src = product.image_front_url;
       img.style.display = 'block';
       img.alt = (product.product_name || 'Product') + ' packaging photo';
@@ -168,6 +200,10 @@
 
     // E-number breakdown
     const breakdown = document.getElementById('result-enumbers');
+    const extraNotes = [
+      ...namedFlags.map(f => `<p style="color:var(--text-muted);font-size:.875rem">Named ingredient flagged: <strong>${f.label}</strong> (${f.level === 'haram' ? 'flagged' : 'doubtful/source-dependent'}).</p>`),
+      ...(unknownCodes.length ? [`<p style="color:var(--text-muted);font-size:.875rem">Detected but not classified in our database: <strong>${unknownCodes.join(', ')}</strong>. <a href="/halal-food-checker/">Search manually →</a></p>`] : []),
+    ].join('');
     if (dbResults.length > 0) {
       breakdown.innerHTML = dbResults.map(e => `
         <div class="enumber-card" style="margin-bottom:.5rem">
@@ -176,11 +212,11 @@
             <span class="verdict ${e.status === 'H' ? 'verdict-halal' : e.status === 'X' ? 'verdict-haram' : 'verdict-mashbooh'}">${e.status === 'H' ? '✓ Halal' : e.status === 'X' ? '✗ Haram' : '⚠ Mashbooh'}</span>
           </div>
           <p class="enumber-desc">${e.desc}</p>
-        </div>`).join('');
+        </div>`).join('') + extraNotes;
     } else if (eNumbers.length > 0) {
-      breakdown.innerHTML = `<p style="color:var(--text-muted);font-size:.875rem">Detected additives (${eNumbers.join(', ')}) are not yet in our detailed database. <a href="/halal-food-checker/">Search them manually here →</a></p>`;
+      breakdown.innerHTML = extraNotes || `<p style="color:var(--text-muted);font-size:.875rem">Detected additives (${eNumbers.join(', ')}) are not yet in our detailed database. <a href="/halal-food-checker/">Search them manually here →</a></p>`;
     } else {
-      breakdown.innerHTML = `<p style="color:var(--text-muted);font-size:.875rem">No E-numbers were tagged for this product in the database.</p>`;
+      breakdown.innerHTML = (extraNotes || '') + `<p style="color:var(--text-muted);font-size:.875rem">No E-numbers were tagged for this product in the database.</p>`;
     }
 
     // Raw ingredients text

@@ -20,16 +20,19 @@ export async function generateMetadata({ params }: ToolPageProps): Promise<Metad
 
   return tool
     ? {
-        title: tool.status === "beta" ? `Free ${tool.name} Online` : tool.name,
+        title: tool.status === "beta" ? `${tool.name} Online Free — No Upload, No Sign-Up` : tool.name,
         description: tool.status === "beta"
-          ? `Use the free ${tool.name.toLowerCase()} online in your browser. ${tool.description}`
-          : `${tool.description} This PDF tool is in the QuantixTools product preview.`,
+          ? `${tool.description} Free online in your browser — files are not uploaded to QuantixTools, no sign-up or watermark. Review limits and output before use.`
+          : `${tool.description} This PDF tool is planned and not available yet.`,
+        keywords: tool.status === "beta"
+          ? [`${tool.name.toLowerCase()} online free`, `${tool.name.toLowerCase()} no upload`, ...tool.keywords]
+          : undefined,
         alternates: { canonical: `https://quantixtools.com/tools/${tool.slug}/` },
         robots: { index: tool.status === "beta", follow: true },
         openGraph: {
-          title: `${tool.status === "beta" ? `Free ${tool.name} Online` : tool.name} | QuantixTools`,
+          title: `${tool.status === "beta" ? `${tool.name} Online Free — No Upload` : tool.name} | QuantixTools`,
           description: tool.status === "beta"
-            ? `${tool.description} Browser-side beta; review the result before use.`
+            ? `${tool.description} Free in your browser, no upload or sign-up. Review the result before use.`
             : `${tool.description} This tool is planned and not available yet.`,
           type: "website",
           url: `https://quantixtools.com/tools/${tool.slug}/`,
@@ -37,9 +40,9 @@ export async function generateMetadata({ params }: ToolPageProps): Promise<Metad
         },
         twitter: {
           card: "summary",
-          title: `${tool.status === "beta" ? `Free ${tool.name} Online` : tool.name} | QuantixTools`,
+          title: `${tool.status === "beta" ? `${tool.name} Online Free — No Upload` : tool.name} | QuantixTools`,
           description: tool.status === "beta"
-            ? `Use the free ${tool.name.toLowerCase()} online in your browser. ${tool.description}`
+            ? `${tool.description} Free in your browser, no upload or sign-up.`
             : `${tool.description} This tool is planned and not available yet.`,
           images: ["https://quantixtools.com/images/logo.jpg"],
         },
@@ -135,7 +138,7 @@ export default async function FreeToolPage({ params }: ToolPageProps) {
         <section className="tool-detail-hero">
           <span className="tool-detail-icon">{category?.icon ?? "▤"}</span>
           <p className="eyebrow">{category?.name ?? "Free PDF tools"}</p>
-          <h1>{tool.name}</h1>
+          <h1>{tool.status === "beta" ? `${tool.name} online — free, in your browser` : tool.name}</h1>
           <p className="tool-detail-description">{tool.description}</p>
           <span className="status-badge"><i /> {tool.status === "beta" ? "Browser beta · Local processing" : "Planned free tool · In development"}</span>
         </section>

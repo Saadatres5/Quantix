@@ -90,7 +90,7 @@
     { code:'E481', name:'Sodium stearoyl-2-lactylate (SSL)', status:'M', category:'Emulsifier', source:'Animal or plant stearic acid', desc:'Stearic acid source may be animal. Mashbooh without certification.', brands:'Bread, cakes.' },
     { code:'E482', name:'Calcium stearoyl-2-lactylate (CSL)', status:'M', category:'Emulsifier', source:'Animal or plant', desc:'Same concern as E481.', brands:'Bread, pastry.' },
     // Flavour enhancers
-    { code:'E621', name:'Monosodium glutamate (MSG)', status:'H', category:'Flavour Enhancer', source:'Fermentation (plant sugars)', desc:'Produced by fermentation of plant-based sugars. Halal.', brands:'Savoury snacks, ready meals, soups.' },
+    { code:'E621', name:'Monosodium glutamate (MSG)', status:'M', category:'Flavour Enhancer', source:'Fermentation; source varies by manufacturer', desc:'Often produced by fermentation of plant-based sugars, but source and production method vary. Verify halal certification for the specific product.', brands:'Savoury snacks, ready meals, soups.' },
     { code:'E627', name:'Disodium guanylate', status:'M', category:'Flavour Enhancer', source:'Animal or plant', desc:'May be produced from sardines or yeast. Verify for fish/animal source.', brands:'Crisps, instant noodles.' },
     { code:'E631', name:'Disodium inosinate', status:'M', category:'Flavour Enhancer', source:'Animal (often pork or fish)', desc:'Often derived from pork or fish. Haram if from pork. Mashbooh.', brands:'Crisps, snacks, instant noodles.' },
     // Sweeteners

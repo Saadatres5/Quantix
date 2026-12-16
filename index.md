@@ -1,16 +1,15 @@
 # QuantixTools — Free PDF Tools
 
-QuantixTools provides browser-based PDF tools for merging, splitting, converting and organizing documents. The site also offers a curated AI tools directory plus a Zakat calculator and Halal food E-number checker as informational references.
+QuantixTools provides free browser-based PDF tools for merging, splitting, converting PDF to Word/Excel and organizing documents. PDF files are processed in the browser and are not uploaded to QuantixTools; no sign-up is required for the available beta tools. The site also offers a curated AI tools directory plus a Zakat calculator and Halal food E-number checker as informational references.
 
 ## PDF tools
 
 - [Free PDF tools dashboard](https://quantixtools.com/) — Browse available PDF tools and workflows.
 - [Free AI tools directory](https://quantixtools.com/ai-tools/) — Browse AI tools and visit official software download pages.
-- [Merge PDF](https://quantixtools.com/tools/merge-pdf/)
+- [Merge PDF online free — no upload](https://quantixtools.com/tools/merge-pdf/)
 - [Split PDF](https://quantixtools.com/tools/split-pdf/)
 - [PDF to Word](https://quantixtools.com/tools/pdf-to-word/)
-- [PDF to Excel](https://quantixtools.com/tools/pdf-to-excel/)
-- [Compress PDF](https://quantixtools.com/tools/compress-pdf/)
+- [PDF to Excel converter — extract tables to XLSX](https://quantixtools.com/tools/pdf-to-excel/)
 
 ## Islamic reference tools
 
@@ -21,6 +20,7 @@ QuantixTools provides browser-based PDF tools for merging, splitting, converting
 
 ## Guides
 
+- [Zakat Calculator UAE (AED)](https://quantixtools.com/zakat-calculator/uae/) — Estimate Zakat in the UAE in AED, with nisab and gold karat conversion.
 - [Zakat on Gold](https://quantixtools.com/zakat-calculator/gold/)
 - [Zakat on Cryptocurrency](https://quantixtools.com/zakat-calculator/crypto/)
 - [Zakat Nisab](https://quantixtools.com/zakat-calculator/nisab/)

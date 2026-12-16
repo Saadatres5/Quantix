@@ -5,35 +5,49 @@ const fs = require('fs');
 const path = require('path');
 const app = express();
 
+app.disable('x-powered-by');
+// Deployed behind a platform proxy (TLS termination), so trust one proxy hop
+// for X-Forwarded-Proto. If the origin is ever exposed directly without a
+// proxy that strips those headers, set TRUST_PROXY=false.
+if (process.env.TRUST_PROXY !== 'false') app.set('trust proxy', 1);
 app.use(compression());
 app.use((req, res, next) => {
-  const forwardedProto = String(req.headers['x-forwarded-proto'] || req.protocol)
-    .split(',')[0].trim().toLowerCase();
   const hostname = (req.headers.host || '').toLowerCase().split(':')[0];
-  const isLocalHost = hostname === 'localhost' || hostname === '127.0.0.1';
+  const isLocalHost = process.env.NODE_ENV !== 'production' &&
+    (hostname === 'localhost' || hostname === '127.0.0.1');
+  const isScanner = req.path === '/halal-food-checker/scanner/' ||
+    req.path === '/halal-food-checker/scanner';
 
-  if (!isLocalHost && (forwardedProto !== 'https' || hostname !== 'quantixtools.com')) {
-    return res.redirect(301, `https://quantixtools.com${req.originalUrl}`);
-  }
-
+  // Security headers first, so redirects carry them too.
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   res.setHeader('X-Frame-Options', 'SAMEORIGIN');
-  res.setHeader('Permissions-Policy', 'geolocation=(), microphone=(), camera=(self)');
-  res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+  res.setHeader('Permissions-Policy',
+    `geolocation=(), microphone=(), camera=${isScanner ? '(self)' : '()'}`);
+  if (!isLocalHost) {
+    res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+  }
   res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
   res.setHeader(
     'Content-Security-Policy',
     "default-src 'self'; " +
-      "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://pagead2.googlesyndication.com https://fundingchoicesmessages.google.com https://www.google.com https://www.gstatic.com https://cdn.jsdelivr.net https://www.clarity.ms https://scripts.clarity.ms; " +
+      // NOTE: 'unsafe-inline' remains until inline handlers/scripts are moved
+      // to files with nonces/hashes. cdn.jsdelivr.net is required by the OCR
+      // worker today; self-hosting OCR is the follow-up that removes it.
+      "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://pagead2.googlesyndication.com https://fundingchoicesmessages.google.com https://www.google.com https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; " +
       "worker-src 'self' blob: https://cdn.jsdelivr.net; " +
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; " +
       "font-src 'self' https://fonts.gstatic.com data:; " +
       "img-src 'self' data: https:; " +
-      "connect-src 'self' https://pagead2.googlesyndication.com https://fundingchoicesmessages.google.com https://www.google.com https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://cdn.jsdelivr.net https://www.clarity.ms https://c.bing.com; " +
+      "connect-src 'self' https://pagead2.googlesyndication.com https://fundingchoicesmessages.google.com https://www.google.com https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://cdn.jsdelivr.net https://world.openfoodfacts.org https://formspree.io; " +
       "frame-src 'self' https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://www.google.com https://fundingchoicesmessages.google.com; " +
-      "object-src 'none'; base-uri 'self';",
+      "object-src 'none'; base-uri 'self'; frame-ancestors 'self'; " +
+      "form-action 'self' https://formspree.io;",
   );
+
+  if (!isLocalHost && (req.protocol !== 'https' || hostname !== 'quantixtools.com')) {
+    return res.redirect(301, `https://quantixtools.com${req.originalUrl}`);
+  }
   next();
 });
 
@@ -79,11 +93,8 @@ const PAGE_ROUTES = {
   '/ar/': 'pages/ar/index.html',
   '/ar/zakat-calculator/': 'pages/ar/zakat.html',
   '/ar/halal-food-checker/': 'pages/ar/halal.html',
-  '/ar/halal-food-checker/e471/': 'pages/ar/halal.html',
-  '/ar/halal-food-checker/e120/': 'pages/ar/halal.html',
-  '/ar/zakat-calculator/gold/': 'pages/ar/zakat.html',
-  '/ar/zakat-calculator/crypto/': 'pages/ar/zakat.html',
   '/zakat-calculator/': 'pages/zakat/index.html',
+  '/zakat-calculator/uae/': 'pages/zakat/uae.html',
   '/zakat-calculator/gold/': 'pages/zakat/gold.html',
   '/zakat-calculator/crypto/': 'pages/zakat/crypto.html',
   '/zakat-calculator/nisab/': 'pages/zakat/nisab.html',
@@ -139,7 +150,10 @@ const legacyRedirects = {
   '/terms.html': '/terms/',
   '/privacy': '/privacy-policy/',
   '/privacy/': '/privacy-policy/',
-  '/zakat-calculator/uae/': '/zakat-calculator/',
+  '/ar/halal-food-checker/e471/': '/ar/halal-food-checker/',
+  '/ar/halal-food-checker/e120/': '/ar/halal-food-checker/',
+  '/ar/zakat-calculator/gold/': '/ar/zakat-calculator/',
+  '/ar/zakat-calculator/crypto/': '/ar/zakat-calculator/',
   '/zakat-calculator/usa/': '/zakat-calculator/',
   '/zakat-calculator/saudi-arabia/': '/zakat-calculator/',
 };
@@ -171,6 +185,12 @@ const unavailableToolsResponse = (res) => res.status(503)
   .set('Retry-After', '3600')
   .type('text/plain')
   .send('PDF tools are unavailable because the Tools app is not included in this deployment.');
+
+// One canonical sitemap/robots/llms.txt at the root; the Next app's
+// /tools/* variants would otherwise serve conflicting copies.
+app.get('/tools/sitemap.xml', (_req, res) => res.redirect(301, '/sitemap.xml'));
+app.get('/tools/robots.txt', (_req, res) => res.redirect(301, '/robots.txt'));
+app.get('/tools/llms.txt', (_req, res) => res.redirect(301, '/llms.txt'));
 
 app.use('/tools', (req, res, next) => {
   if (req.path === '/') return res.redirect(301, '/');
@@ -269,6 +289,14 @@ app.use('/images', express.static(path.join(__dirname, 'images'), {
 
 app.use((_req, res) => res.status(404).sendFile(path.join(__dirname, '404.html')));
 
+// Generic error handler: never leak stack traces to clients.
+// eslint-disable-next-line no-unused-vars
+app.use((err, _req, res, _next) => {
+  console.error(err);
+  if (res.headersSent) return;
+  res.status(500).type('text/plain').send('Internal Server Error');
+});
+
 const PORT = process.env.PORT || 3000;
 async function start() {
   const toolsPackagePath = path.join(toolsDir, 'package.json');
@@ -278,11 +306,14 @@ async function start() {
       throw new Error('Tools app dependencies are missing; install Tools dependencies before starting.');
     }
 
+    const isDev = process.env.NODE_ENV === 'development';
+    if (!isDev && !fs.existsSync(path.join(toolsDir, '.next', 'BUILD_ID'))) {
+      throw new Error(
+        'Tools production build is missing (Tools/.next/BUILD_ID). ' +
+        'Run the build before starting, or set NODE_ENV=development for local dev.');
+    }
     const next = require(nextPath);
-    const toolsApp = next({
-      dev: process.env.NODE_ENV !== 'production',
-      dir: toolsDir,
-    });
+    const toolsApp = next({ dev: isDev, dir: toolsDir });
     await toolsApp.prepare();
     toolsHandler = toolsApp.getRequestHandler();
   } else {

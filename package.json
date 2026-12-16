@@ -1,7 +1,7 @@
 {
   "name": "quantixtools",
   "version": "1.0.0",
-  "description": "QuantixTools — Zakat Calculator and Halal Food Checker",
+  "description": "QuantixTools \u2014 Zakat Calculator and Halal Food Checker",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
@@ -17,6 +17,6 @@
     "qs": "6.16.1"
   },
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=22.13.0"
   }
 }

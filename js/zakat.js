@@ -4,20 +4,30 @@
 (function () {
   'use strict';
 
-  /* ── Nisab Values (update periodically — gold 85g, silver 595g) ── */
+  /* ── Nisab reference values (gold 85g, silver 595g) ──
+     These stored prices/rates are NOT live and have no verified source/date
+     in code. Users can override metal prices in the form; every result is
+     labelled an estimate under the selected assumptions. */
   const NISAB = {
     gold_grams: 85,
     silver_grams: 595,
-    gold_price_usd_per_gram: 98.50,   // approximate — update quarterly
+    gold_price_usd_per_gram: 98.50,
     silver_price_usd_per_gram: 1.15,
-    get goldNisab() { return this.gold_grams * this.gold_price_usd_per_gram; },
-    get silverNisab() { return this.silver_grams * this.silver_price_usd_per_gram; }
   };
+  function metalPrices() {
+    const goldOverride = val('gold-price-usd');
+    const silverOverride = val('silver-price-usd');
+    return {
+      gold: goldOverride > 0 ? goldOverride : NISAB.gold_price_usd_per_gram,
+      silver: silverOverride > 0 ? silverOverride : NISAB.silver_price_usd_per_gram,
+      overridden: goldOverride > 0 || silverOverride > 0,
+    };
+  }
 
   const ZAKAT_RATE = 0.025; // 2.5%
   const isArabic = document.documentElement.lang.toLowerCase().startsWith('ar');
   const text = isArabic ? {
-    due: 'الزكاة المستحقة (2.5%)',
+    due: 'الزكاة التقديرية (2.5%)',
     cash: 'النقود والمدخرات المصرفية',
     gold: 'قيمة الذهب',
     silver: 'قيمة الفضة',
@@ -29,12 +39,12 @@
     savings: 'مدخرات أخرى',
     debts: 'الديون',
     net: 'صافي الأموال المحتسبة',
-    dueStatus: '✓ الزكاة مستحقة',
+    dueStatus: '✓ زكاة تقديرية وفق الافتراضات المختارة',
     belowNisab: '✗ أقل من النصاب',
     month: 'شهريًا',
-    share: 'تقدير زكاتي هذا العام'
+    share: 'تقدير زكاتي هذا العام (تقديري)'
   } : {
-    due: 'Zakat Due (2.5%)',
+    due: 'Estimated Zakat (2.5%)',
     cash: 'Cash & Bank Savings',
     gold: 'Gold Value',
     silver: 'Silver Value',
@@ -46,10 +56,10 @@
     savings: 'Other Savings',
     debts: 'Less: Debts',
     net: 'Net Zakatable Wealth',
-    dueStatus: '✓ Zakat Due',
+    dueStatus: '✓ Estimated Zakat due under selected assumptions',
     belowNisab: '✗ Below Nisab',
     month: '/month',
-    share: 'My Zakat this year'
+    share: 'My estimated Zakat this year'
   };
 
   /* ── Currency rates vs USD (update quarterly) ── */
@@ -99,9 +109,12 @@
     // Liabilities
     const debts = toUSD(val('debts'), currency);
 
-    // Gold & Silver value in USD
-    const goldValue = goldGrams * NISAB.gold_price_usd_per_gram;
-    const silverValue = silverGrams * NISAB.silver_price_usd_per_gram;
+    // Gold & Silver value in USD (optional user price overrides + purity)
+    const prices = metalPrices();
+    const purityKarat = val('gold-purity');
+    const purityFactor = purityKarat > 0 && purityKarat <= 24 ? purityKarat / 24 : 1;
+    const goldValue = goldGrams * purityFactor * prices.gold;
+    const silverValue = silverGrams * prices.silver;
 
     // Total zakatable wealth
     const totalAssets = cash + goldValue + silverValue + stocksValue +
@@ -111,7 +124,9 @@
     const netWealth = Math.max(0, totalAssets - debts);
 
     // Nisab threshold
-    const nisabValue = nisabMethod === 'gold' ? NISAB.goldNisab : NISAB.silverNisab;
+    const nisabValue = nisabMethod === 'gold'
+      ? NISAB.gold_grams * prices.gold
+      : NISAB.silver_grams * prices.silver;
     const nisabInCurrency = fromUSD(nisabValue, currency);
 
     // Zakat due
@@ -130,6 +145,12 @@
     document.getElementById('result-nisab').textContent = fmt(nisabInCurrency, currency);
     document.getElementById('result-eligible').textContent = zakatDueUSD > 0 ? text.dueStatus : text.belowNisab;
     document.getElementById('result-eligible').className = zakatDueUSD > 0 ? 'eligible-yes' : 'eligible-no';
+    const assumptionsEl = document.getElementById('result-assumptions');
+    if (assumptionsEl) {
+      assumptionsEl.textContent = isArabic
+        ? 'تقدير وفق الافتراضات المختارة فقط. تحقق من الحول (مرور عام قمري)، وأسعار الذهب/الفضة والصرف الحالية، وعدم احتساب الأصل نفسه مرتين، واستشر عالمًا مؤهلًا أو جهة زكاة موثوقة.'
+        : `Estimate under selected assumptions only: ${nisabMethod} Nisab, gold $${prices.gold}/g and silver $${prices.silver}/g${prices.overridden ? ' (your override)' : ' (stored reference prices, not live)'}, stored FX rates. Confirm Hawl (one lunar year), current prices/rates, gold purity, and that no asset (e.g. rental income already in cash) is counted twice. Consult a qualified scholar or trusted Zakat authority for a personal ruling.`;
+    }
 
     // Breakdown
     const breakdown = document.getElementById('zakat-breakdown');
@@ -172,7 +193,7 @@
 
   /* ── Reset ── */
   window.resetZakat = function () {
-    ['cash','gold-grams','silver-grams','stocks','crypto',
+    ['cash','gold-grams','silver-grams','gold-price-usd','silver-price-usd','gold-purity','stocks','crypto',
      'business-inventory','business-receivables','rental-income',
      'other-savings','debts'].forEach(id => {
       const el = document.getElementById(id);
@@ -196,8 +217,9 @@
     const goldEl = document.getElementById('nisab-gold-value');
     const silverEl = document.getElementById('nisab-silver-value');
     const currency = sel('currency') || 'USD';
-    if (goldEl) goldEl.textContent = fmt(fromUSD(NISAB.goldNisab, currency), currency);
-    if (silverEl) silverEl.textContent = fmt(fromUSD(NISAB.silverNisab, currency), currency);
+    const prices = metalPrices();
+    if (goldEl) goldEl.textContent = fmt(fromUSD(NISAB.gold_grams * prices.gold, currency), currency);
+    if (silverEl) silverEl.textContent = fmt(fromUSD(NISAB.silver_grams * prices.silver, currency), currency);
   }
 
   document.addEventListener('DOMContentLoaded', function () {

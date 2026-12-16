@@ -6,14 +6,14 @@ import { aiTools } from "@/data/ai-tools";
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://quantixtools.com").replace(/\/+$/, "");
 
 export const metadata: Metadata = {
-  title: "Free AI Tools Directory & Official Downloads",
+  title: "Free AI Tools Directory — Free Tiers & Official Links",
   description:
-    "Browse free AI tools for chat, coding, images, video, writing, audio, research and automation. Visit official websites and download pages.",
+    "Browse AI tools with free access for chat, coding, images, video, writing and research. Free tiers and limits change — check the official site before you rely on a listing.",
   alternates: { canonical: `${siteUrl}/ai-tools/` },
   openGraph: {
-    title: "Free AI Tools Directory & Official Downloads | QuantixTools",
+    title: "Free AI Tools Directory — Free Tiers & Official Links | QuantixTools",
     description:
-      "Explore curated free AI software and online tools, with links to official product and download pages.",
+      "Curated AI tools with free access, platform notes and official links. No affiliate links; free tiers can change.",
     url: `${siteUrl}/ai-tools/`,
     siteName: "QuantixTools",
     type: "website",
@@ -21,9 +21,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Free AI Tools Directory & Official Downloads | QuantixTools",
+    title: "Free AI Tools Directory — Free Tiers & Official Links | QuantixTools",
     description:
-      "Explore curated free AI software and online tools, with links to official product and download pages.",
+      "Curated AI tools with free access, platform notes and official links. No affiliate links; free tiers can change.",
     images: [`${siteUrl}/images/logo.jpg`],
   },
 };
@@ -38,7 +38,7 @@ export default function AiToolsPage() {
             "@context": "https://schema.org",
             "@type": "CollectionPage",
             name: "Free AI Tools Directory",
-            description: "A curated directory of free AI tools with official website and download links.",
+            description: "A curated directory of AI tools with free access and official website links.",
             url: `${siteUrl}/ai-tools/`,
             mainEntity: {
               "@type": "ItemList",
@@ -115,8 +115,10 @@ export default function AiToolsPage() {
             <p className="eyebrow">Before you download</p>
             <h2>Use official sources.</h2>
             <p>
-              QuantixTools does not host these applications or collect payments. Follow the official link,
-              check the supported operating system, and review the provider&apos;s current privacy and pricing terms.
+              QuantixTools does not host these applications, collect payments, or use affiliate links in this
+              directory. Some listings are limited free tiers, credits, or personal-use plans rather than unlimited
+              free products, and terms change — follow the official link and check current pricing, account
+              requirements, supported platforms, and privacy terms before relying on a listing.
             </p>
           </div>
         </section>

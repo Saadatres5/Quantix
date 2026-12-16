@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import { freeTools } from "@/data/free-tools";
 import "./globals.css";
 
@@ -46,10 +45,10 @@ const websiteStructuredData = siteUrl
 
 export const metadata: Metadata = {
   title: {
-    default: "Free PDF Tools, Conversion & OCR | QuantixTools",
+    default: "Free PDF Tools Online — No Upload, No Sign-Up | QuantixTools",
     template: "%s | QuantixTools",
   },
-  description: `Use free browser-based PDF tools to merge, split, convert PDF to Excel (XLSX) and organize documents. Try ${browserBetaCount} available tools, including OCR, and review results before use.`,
+  description: `Merge, split and convert PDF to Word or Excel online free. ${browserBetaCount} private browser PDF tools — files are not uploaded, no sign-up or watermark. Includes OCR and metadata tools.`,
   applicationName: "QuantixTools",
   metadataBase: siteUrl ? new URL(siteUrl) : undefined,
   alternates: siteUrl ? { canonical: "/" } : undefined,
@@ -65,8 +64,8 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Free PDF Tools, Conversion & OCR | QuantixTools",
-    description: `Use free browser-based PDF tools to merge, split, convert PDF to Excel (XLSX) and organize documents. ${browserBetaCount} tools are available, including OCR.`,
+    title: "Free PDF Tools Online — No Upload, No Sign-Up | QuantixTools",
+    description: `${browserBetaCount} free browser PDF tools to merge, split, convert and OCR documents without uploading files or signing up.`,
     siteName: "QuantixTools",
     type: "website",
     locale: "en_US",
@@ -75,8 +74,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: "Free PDF Tools, Conversion & OCR | QuantixTools",
-    description: `Use free browser-based PDF tools to merge, split, convert PDF to Excel (XLSX) and organize documents. ${browserBetaCount} tools are available, including OCR.`,
+    title: "Free PDF Tools Online — No Upload, No Sign-Up | QuantixTools",
+    description: `${browserBetaCount} free browser PDF tools to merge, split, convert and OCR documents without uploading files or signing up.`,
     images: ["/images/logo.jpg"],
   },
 };
@@ -84,15 +83,6 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <head>
-        <Script
-          id="ms-clarity"
-          strategy="beforeInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "zpshgs0c6h");`,
-          }}
-        />
-      </head>
       <body>
         {websiteStructuredData && (
           <script

@@ -1,13 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-    <script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "zpshgs0c6h");
-    </script>
+
   <meta charset="UTF-8">
   <meta name="theme-color" content="#0a5c3f">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -21,7 +15,7 @@
   <link rel="alternate" hreflang="ar" href="https://quantixtools.com/ar/zakat-calculator/">
   <link rel="alternate" hreflang="x-default" href="https://quantixtools.com/zakat-calculator/">
   <meta property="og:title" content="Zakat Calculator 2026 — All Assets | QuantixTools">
-  <meta property="og:description" content="Calculate your exact Zakat on all asset types. Free, private, supports 12 currencies. Gold, cash, crypto, stocks, business inventory.">
+  <meta property="og:description" content="Estimate your Zakat on cash, gold, crypto, stocks and business assets. Free, private, 12 currencies, with gold or silver Nisab. Verify current prices before relying on the estimate.">
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="QuantixTools">
   <meta property="og:url" content="https://quantixtools.com/zakat-calculator/">
@@ -164,7 +158,7 @@
         <div class="form-group" style="margin:0">
           <label class="form-label" for="nisab-method">Nisab Based On</label>
           <select id="nisab-method" class="form-input form-select" aria-label="Select Nisab method">
-            <option value="silver" selected>Silver (595g) — recommended</option>
+            <option value="silver" selected>Silver (595g)</option>
             <option value="gold">Gold (85g)</option>
           </select>
         </div>
@@ -197,7 +191,7 @@
             <div class="form-group">
               <label class="form-label" for="gold-grams">🥇 Gold (grams)</label>
               <input type="number" id="gold-grams" class="form-input" placeholder="0" min="0" step="0.1" inputmode="decimal" aria-describedby="gold-hint">
-              <small id="gold-hint" style="color:var(--text-muted);font-size:.75rem">Total gold weight you own</small>
+              <small id="gold-hint" style="color:var(--text-muted);font-size:.75rem">Total gold weight you own. Set purity below if not 24k.</small>
             </div>
             <div class="form-group">
               <label class="form-label" for="silver-grams">🥈 Silver (grams)</label>
@@ -222,7 +216,25 @@
             <input type="number" id="debts" class="form-input" placeholder="0.00" min="0" step="0.01" inputmode="decimal" aria-describedby="debts-hint">
             <small id="debts-hint" style="color:var(--text-muted);font-size:.75rem">Only debts due within the next year</small>
           </div>
-          <button class="btn btn-primary" onclick="calculateZakat()" style="margin-top:.5rem" aria-label="Calculate my Zakat">Calculate My Zakat</button>
+          <details style="margin-top:1rem">
+            <summary style="cursor:pointer;font-size:.875rem;font-weight:500;color:var(--green-dark)">Price &amp; purity assumptions (optional overrides)</summary>
+            <p style="font-size:.8rem;color:var(--text-muted);line-height:1.6;margin:.5rem 0">Stored metal prices and exchange rates are reference estimates, not live data. Enter current prices on your Zakat date for a better estimate. Confirm Hawl (one lunar year above Nisab) and avoid counting the same money twice (for example rental income already included in cash).</p>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="gold-price-usd">Gold price (USD / gram)</label>
+                <input type="number" id="gold-price-usd" class="form-input" placeholder="Stored reference" min="0" step="0.01" inputmode="decimal">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="silver-price-usd">Silver price (USD / gram)</label>
+                <input type="number" id="silver-price-usd" class="form-input" placeholder="Stored reference" min="0" step="0.01" inputmode="decimal">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="gold-purity">Gold purity (karat, e.g. 22)</label>
+                <input type="number" id="gold-purity" class="form-input" placeholder="24" min="1" max="24" step="0.1" inputmode="decimal">
+              </div>
+            </div>
+          </details>
+          <button class="btn btn-primary" onclick="calculateZakat()" style="margin-top:.5rem" aria-label="Calculate my estimated Zakat">Calculate My Estimated Zakat</button>
         </div>
 
         <!-- Advanced Tab -->
@@ -258,10 +270,11 @@
       <!-- Result Box (shown after calculation) -->
       <div id="zakat-result" style="display:none;padding:1.5rem;border-top:1px solid var(--border)" aria-live="polite" aria-label="Zakat calculation result">
         <div style="text-align:center;margin-bottom:1rem">
-          <div style="font-size:.85rem;color:var(--green-dark);font-weight:500;margin-bottom:.25rem">Your Annual Zakat Due</div>
+          <div style="font-size:.85rem;color:var(--green-dark);font-weight:500;margin-bottom:.25rem">Your Estimated Annual Zakat</div>
           <div id="result-zakat-due" style="font-size:2.25rem;font-weight:700;color:var(--green-dark)">—</div>
           <div id="result-eligible" style="margin-top:.35rem;font-size:.9rem">—</div>
           <div id="result-monthly" style="font-size:.85rem;color:var(--text-muted);margin-top:.25rem">—</div>
+          <p id="result-assumptions" style="font-size:.8rem;color:var(--text-muted);margin-top:.5rem;line-height:1.6"></p>
         </div>
         <div class="result-grid" style="margin-bottom:1rem">
           <div class="result-item">
@@ -509,7 +522,19 @@
     </ul>
 
   </article>
-  </main>
+  
+      <section class="faq-section" id="zakat-guides">
+        <h2>Zakat guides by asset and country</h2>
+        <ul>
+          <li><a href="/zakat-calculator/uae/">Zakat calculator UAE — nisab in AED</a></li>
+          <li><a href="/zakat-calculator/gold/">Zakat on gold calculator (including 22k, 21k and 18k)</a></li>
+          <li><a href="/zakat-calculator/crypto/">Zakat on crypto — Bitcoin, Ethereum and stablecoins</a></li>
+          <li><a href="/zakat-calculator/nisab/">Nisab calculator — 85g gold and 595g silver thresholds</a></li>
+          <li><a href="/zakat-calculator/stocks/">Zakat on stocks, shares and dividends</a></li>
+          <li><a href="/zakat-calculator/business/">Zakat on business inventory, receivables and rental income</a></li>
+        </ul>
+      </section>
+</main>
 
   <footer class="footer" role="contentinfo">
   <div class="container">
